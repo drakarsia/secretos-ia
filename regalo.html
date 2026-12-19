@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus 3 secretos de la IA · Secretos IA</title>
+<meta name="description" content="Tres textos para copiar y pegar en tu IA que casi nadie conoce. Pruébalos y flipa.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tus 3 secretos de la IA">
+<meta property="og:image" content="https://secretosia.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<style>
+  :root { --oro: #fbbf24; --oro2: #f59e0b; --fondo: #07060a; --texto: #e7e5e4; --gris: #a8a29e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fondo); color: var(--texto); font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.55; }
+  body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% -10%, rgba(251,191,36,.16), transparent 60%); pointer-events: none; z-index: -1; }
+  .envoltorio { max-width: 720px; margin: 0 auto; padding: 0 20px 60px; }
+  .marca { padding: 22px 0; letter-spacing: .28em; font-size: 13px; color: var(--oro); font-weight: 800; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; font-weight: 900; margin: 10px 0 12px; }
+  h1 span { background: linear-gradient(90deg, #fde68a, var(--oro), var(--oro2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #d6d3d1; font-size: 18px; margin-bottom: 28px; }
+  .secreto { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(251,191,36,.3); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+  .num { color: var(--oro); font-weight: 900; font-size: 13px; letter-spacing: .18em; }
+  .secreto h2 { font-size: 22px; margin: 6px 0 6px; }
+  .secreto .para { color: var(--gris); font-size: 15.5px; margin-bottom: 12px; }
+  .prompt { background: #0c0a09; border: 1px solid #44403c; border-radius: 12px; padding: 16px; font-size: 16px; color: #fff; white-space: pre-wrap; }
+  .prompt em { color: var(--oro); font-style: normal; }
+  .copiar { margin-top: 12px; width: 100%; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; font-size: 16px; cursor: pointer; }
+  .truco { color: #d6d3d1; font-size: 15px; margin-top: 10px; }
+  .lista { margin-top: 34px; background: rgba(255,255,255,.04); border: 1px solid rgba(251,191,36,.45); border-radius: 18px; padding: 24px; }
+  .lista h3 { font-size: 22px; margin-bottom: 6px; }
+  .lista p { color: var(--gris); margin-bottom: 14px; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=email] { flex: 1 1 230px; padding: 16px 18px; border-radius: 12px; border: 1px solid #44403c; background: #0c0a09; color: #fff; font-size: 17px; }
+  button.cta { flex: 1 1 200px; padding: 16px 22px; border: 0; border-radius: 12px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; font-size: 17px; cursor: pointer; }
+  .legal-form { font-size: 12.5px; color: #78716c; margin-top: 10px; }
+  .legal-form a { color: #a8a29e; }
+  .ok { display: none; color: #86efac; font-weight: 700; margin-top: 12px; }
+  .error { display: none; color: #fca5a5; margin-top: 12px; }
+  footer { text-align: center; color: #78716c; font-size: 13px; padding: 30px 0; }
+  footer a { color: #a8a29e; margin: 0 6px; }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+  <div class="marca">SECRETOS IA</div>
+  <h1>Tus <span>3 secretos</span> de la IA 🔒</h1>
+  <p class="sub">Copia cada texto, pégalo en ChatGPT, Claude o la IA que uses… y prepárate para flipar. Casi nadie la usa así.</p>
+
+  <div class="secreto">
+    <div class="num">SECRETO 1</div>
+    <h2>Tu asesor de negocios personal</h2>
+    <p class="para">La IA te entrevista y te da 3 ideas para ganar un dinero extra este mes, hechas a tu medida.</p>
+    <div class="prompt" id="p1">Actúa como mi asesor personal de negocios con inteligencia artificial. Hazme 5 preguntas, de una en una, sobre mi trabajo, lo que se me da bien y el tiempo libre que tengo. Cuando te haya contestado las 5, dame 3 ideas concretas para ganar un dinero extra este mes usando la IA, y para cada una el primer paso que puedo dar hoy mismo en menos de 30 minutos.</div>
+    <button class="copiar" data-p="p1">📋 Copiar</button>
+    <p class="truco">💡 Contesta con sinceridad: cuanto más le cuentes, mejores ideas te da.</p>
+  </div>
+
+  <div class="secreto">
+    <div class="num">SECRETO 2</div>
+    <h2>El modo experto</h2>
+    <p class="para">Convierte tu IA en el mayor experto del mundo en lo que necesites… y te avisa de los errores que comete casi todo el mundo.</p>
+    <div class="prompt" id="p2">Quiero que actúes como el mayor experto del mundo en <em>[escribe aquí el tema]</em>. Antes de responderme, hazme las preguntas que necesites para entender bien mi caso. Después dame tu respuesta en pasos claros y dime qué errores comete casi todo el mundo con esto y cómo evitarlos.</div>
+    <button class="copiar" data-p="p2">📋 Copiar</button>
+    <p class="truco">💡 Pruébalo con lo que quieras: tu negocio, una dieta, aprender inglés, invertir, tu currículum…</p>
+  </div>
+
+  <div class="secreto">
+    <div class="num">SECRETO 3</div>
+    <h2>Escribe como un profesional en 10 segundos</h2>
+    <p class="para">Pega cualquier mensaje, correo o publicación tuya y la IA te lo devuelve en tres versiones mucho mejores.</p>
+    <div class="prompt" id="p3">Mejora este texto y dame 3 versiones: una más profesional, una más cercana y una más persuasiva para vender. Explícame en una línea por qué funciona cada una.
+
+Texto: <em>[pega aquí tu mensaje, correo o publicación]</em></div>
+    <button class="copiar" data-p="p3">📋 Copiar</button>
+    <p class="truco">💡 Úsalo antes de mandar un correo importante, un anuncio o un mensaje a un cliente.</p>
+  </div>
+
+  <div class="lista" id="apuntarme">
+    <h3>🔒 Esto es solo una pincelada</h3>
+    <p>El secreto completo —el método paso a paso para montarte tu propio negocio con inteligencia artificial, desde casa— se revela en enero. Apúntate y ábrelo antes que nadie.</p>
+    <form class="formu">
+      <input type="email" name="email" placeholder="Tu correo electrónico" required autocomplete="email">
+      <button class="cta" type="submit">Avísame primero</button>
+    </form>
+    <p class="legal-form">Solo usaremos tu correo para avisarte del lanzamiento. Puedes darte de baja cuando quieras. <a href="/privacidad.html">Privacidad</a>.</p>
+    <p class="ok">✅ ¡Dentro! Te avisaremos antes que a nadie.</p>
+    <p class="error">No se ha podido guardar. Revisa el correo e inténtalo de nuevo.</p>
+  </div>
+</div>
+<footer>© 2026 Secretos IA · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a><br>Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</footer>
+<script>
+  document.querySelectorAll('.copiar').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.p).innerText;
+      var hecho = function () { b.textContent = '✅ Copiado: pégalo en tu IA'; setTimeout(function () { b.textContent = '📋 Copiar'; }, 2500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(hecho, function () { prompt('Copia el texto:', t); });
+      else prompt('Copia el texto:', t);
+    });
+  });
+  document.querySelectorAll('.formu').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var caja = f.parentNode, ok = caja.querySelector('.ok'), er = caja.querySelector('.error'), bt = f.querySelector('button');
+      ok.style.display = er.style.display = 'none'; bt.disabled = true; bt.textContent = 'Guardando…';
+      fetch('/api/avisame', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: f.email.value, origen: 'regalo' + (location.search ? '&' + location.search.slice(1) : '') }) })
+        .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; ok.style.display = 'block'; try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} })
+        .catch(function () { er.style.display = 'block'; bt.disabled = false; bt.textContent = 'Avísame primero'; });
+    });
+  });
+</script>
+</body>
+</html>
