@@ -40,7 +40,7 @@ function avisarInterno(email, origen, total) {
     from: 'Secretos IA <avisos@drakarsia.com>',
     to: [process.env.AVISOS_A || 'hola@drakarsia.com'],
     subject: `Secretos IA · nuevo en la lista (${total}): ${email}`,
-    text: `Se ha apuntado a la lista de espera de secretosia.com:\n\nCorreo: ${email}\nOrigen: ${origen}\nTotal en la lista: ${total}\n\nNo hay que hacer nada: ya le ha llegado su correo de confirmación y se le avisará cuando se abra la venta.`,
+    text: `Se ha apuntado en secretosia.com (13 secretos gratis):\n\nCorreo: ${email}\nOrigen: ${origen}\nTotal en la lista: ${total}\n\nNo hay que hacer nada: ya le ha llegado su correo con el enlace a los 13 secretos.`,
   });
 }
 
@@ -50,22 +50,17 @@ function confirmar(email) {
 <div style="max-width:560px;margin:0 auto;padding:36px 24px">
   <div style="letter-spacing:.28em;font-size:12px;font-weight:800;color:#fbbf24">SECRETOS IA</div>
   <h1 style="font-size:30px;line-height:1.15;margin:22px 0 14px;color:#ffffff">Estás dentro. 🔒</h1>
-  <p style="font-size:17px;line-height:1.6;margin:0 0 16px">Ya estás en la lista de <b style="color:#fbbf24">El secreto de la IA para ser rentable</b>.</p>
-  <p style="font-size:17px;line-height:1.6;margin:0 0 16px">En enero lo revelamos, y tú vas a ser de los primeros en abrirlo: el método completo, paso a paso, para montar tu propio negocio con inteligencia artificial en un solo día, desde casa.</p>
-  <div style="border:1px solid rgba(251,191,36,.5);border-radius:16px;padding:18px 20px;margin:22px 0;background:rgba(251,191,36,.07)">
-    <div style="font-size:15px;color:#a8a29e">Precio de lanzamiento</div>
-    <div style="font-size:40px;font-weight:900;color:#fbbf24;line-height:1.1">19,90 €</div>
-    <div style="font-size:15px;color:#d6d3d1">Menos que una cena. Te avisaremos en cuanto se abra.</div>
-  </div>
-  <p style="font-size:17px;line-height:1.6;margin:0 0 16px">Mientras tanto, una pista: casi todo el mundo usa la IA para jugar. Unos pocos la usan para cobrar cada mes. En enero sabrás cómo.</p>
+  <p style="font-size:17px;line-height:1.6;margin:0 0 16px">Aquí tienes tus <b style="color:#fbbf24">13 secretos de la IA</b>, listos para copiar y pegar en ChatGPT, Claude o la IA que uses.</p>
+  <p style="text-align:center;margin:26px 0"><a href="${WEB}/regalo" style="display:inline-block;background:#fbbf24;color:#1c1003;font-weight:900;font-size:18px;text-decoration:none;padding:16px 28px;border-radius:12px">🎁 Abrir mis 13 secretos</a></p>
+  <p style="font-size:17px;line-height:1.6;margin:0 0 16px">Guarda este correo para tenerlos siempre a mano. Empieza por el número 10: en 2 minutos tu IA te conocerá y sus respuestas cambiarán por completo.</p>
   <p style="font-size:17px;line-height:1.6;margin:0 0 28px">Nos vemos dentro.<br><b>El equipo de Secretos IA</b></p>
   <p style="font-size:12px;line-height:1.5;color:#78716c;border-top:1px solid #292524;padding-top:16px;margin:0">Recibes este correo porque te has apuntado en <a href="${WEB}" style="color:#a8a29e">secretosia.com</a>. Si no quieres recibir más avisos, <a href="${baja}" style="color:#a8a29e">date de baja aquí</a>.</p>
 </div></body></html>`;
-  const text = `Estás dentro.\n\nYa estás en la lista de «El secreto de la IA para ser rentable». En enero lo revelamos y tú vas a ser de los primeros en abrirlo: el método completo, paso a paso, para montar tu propio negocio con inteligencia artificial en un solo día, desde casa.\n\nPrecio de lanzamiento: 19,90 €. Te avisaremos en cuanto se abra.\n\nNos vemos dentro.\nEl equipo de Secretos IA\n\nPara darte de baja: ${baja}`;
+  const text = `Estás dentro.\n\nAquí tienes tus 13 secretos de la IA, listos para copiar y pegar: ${WEB}/regalo\n\nGuarda este correo para tenerlos siempre a mano. Empieza por el número 10: en 2 minutos tu IA te conocerá.\n\nNos vemos dentro.\nEl equipo de Secretos IA\n\nPara darte de baja: ${baja}`;
   return enviar({
     from: 'Secretos IA <hola@secretosia.com>',
     to: [email],
-    subject: 'Estás dentro: el secreto se revela en enero 🔒',
+    subject: 'Tus 13 secretos de la IA 🎁',
     html, text,
     headers: { 'List-Unsubscribe': `<${baja}>` },
   });

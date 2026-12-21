@@ -185,6 +185,7 @@ Horas libres: <em>[por ejemplo, de 9 a 14 y de 16 a 19]</em></div>
 </div>
 <footer>© 2026 Secretos IA · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a><br>Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</footer>
 <script>
+  if (/dentro=1/.test(location.search)) { var l = document.getElementById('apuntarme'); if (l) l.innerHTML = '<h3>✅ Ya estás dentro</h3><p>Te hemos mandado también el enlace a tu correo para que tengas estos secretos siempre a mano. Pronto te llegarán trucos nuevos.</p>'; }
   document.querySelectorAll('.copiar').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = document.getElementById(b.dataset.p).innerText;

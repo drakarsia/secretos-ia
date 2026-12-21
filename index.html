@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Secreto de la IA para ser rentable · Secretos IA</title>
-<meta name="description" content="Lo que casi nadie sabe todavía sobre la inteligencia artificial: cómo montar tu propio negocio con IA en un solo día, desde casa. Se revela en enero.">
-<meta property="og:title" content="El Secreto de la IA para ser rentable">
-<meta property="og:description" content="Tu propio negocio con inteligencia artificial, en un día y desde casa. Se revela en enero: apúntate y ábrelo antes que nadie.">
+<title>13 secretos de la IA gratis · Secretos IA</title>
+<meta name="description" content="Llévate gratis 13 secretos de la inteligencia artificial para ahorrar tiempo y sacarle el máximo partido a ChatGPT, Claude o la IA que uses. Listos para copiar y pegar.">
+<meta property="og:title" content="Llévate gratis 13 secretos de la IA">
+<meta property="og:description" content="13 secretos de la IA gratis, listos para copiar y pegar. Déjanos tu correo y ábrelos ahora mismo.">
 <meta property="og:image" content="https://secretosia.com/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
@@ -60,6 +60,10 @@
   .contra li { list-style: none; margin: 9px 0; padding-left: 28px; position: relative; color: #d6d3d1; }
   .mal li::before { content: "✕"; position: absolute; left: 0; color: #f87171; font-weight: 900; }
   .bien li::before { content: "✓"; position: absolute; left: 0; color: var(--oro); font-weight: 900; }
+  .secretos { counter-reset: n; max-width: 720px; margin: 0 auto; padding: 0; display: grid; gap: 10px; }
+  .secretos li { list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid rgba(251,191,36,.22); border-radius: 14px; background: rgba(255,255,255,.03); font-size: 17px; font-weight: 600; }
+  .secretos li b { flex: 0 0 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; }
+  .secretos .llave { margin-left: auto; opacity: .7; }
   .precio { text-align: center; max-width: 640px; margin: 0 auto; border: 1px solid rgba(251,191,36,.5); border-radius: 24px; padding: 40px 26px; background: radial-gradient(ellipse at top, rgba(251,191,36,.14), rgba(0,0,0,0) 70%); }
   .precio .num { font-size: clamp(64px, 11vw, 104px); font-weight: 900; color: var(--oro); line-height: 1; }
   .precio .nota { color: var(--gris); margin: 10px 0 24px; font-size: 18px; }
@@ -89,22 +93,22 @@
 </head>
 <body>
 <div class="envoltorio">
-  <div class="marca"><b>SECRETOS IA</b><a href="#apuntarme">Avísame →</a></div>
+  <div class="marca"><b>SECRETOS IA</b><a href="#apuntarme">Mis 13 secretos gratis →</a></div>
 
   <div class="portada">
     <div>
-      <span class="cinta"><span class="punto"></span> Se revela en enero</span>
-      <h1>El secreto de la IA <span>para ser rentable</span></h1>
-      <p class="sub">Mientras la mayoría usa la inteligencia artificial para hacer tonterías, unos pocos la usan para <b>montarse su propio negocio. Desde casa. En un solo día.</b> Y casi nadie sabe cómo.</p>
+      <span class="cinta"><span class="punto"></span> Gratis · Acceso inmediato</span>
+      <h1>Llévate gratis <span>13 secretos de la IA</span></h1>
+      <p class="sub">Casi todo el mundo usa la inteligencia artificial como un buscador. Con estos 13 trucos <b>la pones a trabajar para ti</b>: escribe, planifica, te enseña y te ahorra horas cada semana. Copias, pegas y listo.</p>
       <div class="caja-lista" id="apuntarme">
-        <h3>🔒 Apúntate y ábrelo antes que nadie</h3>
-        <p>Los de la lista reciben el secreto los primeros, en cuanto se abra en enero.</p>
+        <h3>🎁 Déjanos tu correo y ábrelos ahora</h3>
+        <p>Entras al momento. Sin pagar nada y sin esperar.</p>
         <form class="formu">
           <input type="email" name="email" placeholder="Tu correo electrónico" required autocomplete="email">
-          <button class="cta" type="submit">Avísame primero</button>
+          <button class="cta" type="submit">Quiero mis 13 secretos</button>
         </form>
-        <p class="legal-form">Solo usaremos tu correo para avisarte del lanzamiento. Puedes darte de baja cuando quieras. <a href="/privacidad.html">Privacidad</a>.</p>
-        <p class="ok">✅ ¡Dentro! Te avisaremos antes que a nadie.</p>
+        <p class="legal-form">Te mandaremos los secretos y alguna novedad de vez en cuando. Puedes darte de baja cuando quieras. <a href="/privacidad.html">Privacidad</a>.</p>
+        <p class="ok">✅ ¡Dentro! Abriendo tus secretos…</p>
         <p class="error">No se ha podido guardar. Revisa el correo e inténtalo de nuevo.</p>
       </div>
     </div>
@@ -117,33 +121,41 @@
 
 <section>
   <div class="envoltorio">
-    <h2 class="titulo">Lo que te llevas <span>dentro</span></h2>
-    <p class="intro">No es teoría ni un curso de 40 horas. Es el método completo, paso a paso, resumido para que lo apliques ya. Nosotros hemos hecho el trabajo de descubrirlo y probarlo; tú te lo llevas masticado.</p>
-    <div class="rejilla">
-      <div class="tarjeta"><div class="ico">💡</div><h4>Qué vender</h4><p>El servicio con inteligencia artificial que necesitan los negocios de tu zona, explicado en una frase que cualquiera entiende.</p></div>
-      <div class="tarjeta"><div class="ico">⚡</div><h4>Montarlo en 1 día</h4><p>Por la mañana lo preparas, por la tarde lo tienes funcionando. Paso a paso, pantalla a pantalla, sin saber programar.</p></div>
-      <div class="tarjeta"><div class="ico">🎯</div><h4>Tus primeros clientes</h4><p>Dónde están, qué decirles y cómo cerrar la venta. Con los mensajes ya escritos.</p></div>
-      <div class="tarjeta"><div class="ico">🔁</div><h4>Clientes que pagan cada mes</h4><p>Cómo cobrar una cuota mensual, para que cada cliente nuevo se sume a los anteriores.</p></div>
-      <div class="tarjeta"><div class="ico">📋</div><h4>Textos listos para copiar</h4><p>Todo lo que tienes que escribir, ya escrito. Copias, pegas y funciona.</p></div>
-      <div class="tarjeta"><div class="ico">🤖</div><h4>Bonus: tu copiloto</h4><p>Un texto que pegas en ChatGPT, Claude o la IA que uses, y te guía paso a paso resolviendo cada duda.</p></div>
-    </div>
+    <h2 class="titulo">Los 13 secretos <span>que te llevas</span></h2>
+    <p class="intro">Cada secreto es un texto ya escrito que pegas en ChatGPT, Claude o la IA que uses. Funciona desde el primer minuto, aunque nunca hayas usado la IA.</p>
+    <ol class="secretos">
+      <li><b>1</b>Tu asesor de negocios personal</li>
+      <li><b>2</b>El modo experto</li>
+      <li><b>3</b>Escribe como un profesional en 10 segundos</li>
+      <li><b>4</b>Gana 1 hora hoy <span class='llave'>🔒</span></li>
+      <li><b>5</b>Tu semana planificada en 1 minuto <span class='llave'>🔒</span></li>
+      <li><b>6</b>Ensaya una entrevista o reunión importante <span class='llave'>🔒</span></li>
+      <li><b>7</b>Qué cocinar toda la semana con lo que tienes <span class='llave'>🔒</span></li>
+      <li><b>8</b>Tu profesor de inglés gratis 24 horas <span class='llave'>🔒</span></li>
+      <li><b>9</b>Una semana de ideas para tus redes en 1 minuto <span class='llave'>🔒</span></li>
+      <li><b>10</b>Haz que tu IA te conozca de verdad <span class='llave'>🔒</span></li>
+      <li><b>11</b>3 códigos que cambian cualquier respuesta <span class='llave'>🔒</span></li>
+      <li><b>12</b>Tu profesor particular de lo que quieras <span class='llave'>🔒</span></li>
+      <li><b>13</b>Usa tu IA sin riesgos <span class='llave'>🔒</span></li>
+    </ol>
+    <div style="text-align:center;margin-top:26px"><a href="#apuntarme"><button class="cta" type="button" style="max-width:380px;width:100%">🎁 Abrir mis 13 secretos gratis</button></a></div>
   </div>
 </section>
 
 <section>
   <div class="envoltorio">
     <h2 class="titulo">Elige de qué lado <span>estás</span></h2>
-    <p class="intro">La inteligencia artificial ya está creando negocios nuevos. La pregunta es quién se los queda.</p>
+    <p class="intro">La inteligencia artificial es la misma para todos. La diferencia está en cómo la usas.</p>
     <div class="contra">
       <div class="mal"><h4>La mayoría</h4><ul>
         <li>Usa la IA para hacer fotos graciosas</li>
-        <li>Trabaja para otro y espera el fin de mes</li>
-        <li>Piensa que hace falta dinero para empezar</li>
+        <li>Le pregunta cosas sueltas, como a un buscador</li>
+        <li>Recibe respuestas genéricas y se aburre</li>
         <li>Se entera cuando ya lo hace todo el mundo</li></ul></div>
       <div class="bien"><h4>Los que saben el secreto</h4><ul>
-        <li>Usan la IA para montarse un negocio</li>
-        <li>Trabajan desde casa, sin local y sin jefes</li>
-        <li>Empiezan casi sin inversión</li>
+        <li>Le dan instrucciones que la convierten en experta</li>
+        <li>Se ahorran horas de trabajo cada semana</li>
+        <li>Consiguen respuestas que parecen de un profesional</li>
         <li>Llegan antes que los demás</li></ul></div>
     </div>
   </div>
@@ -152,18 +164,16 @@
 <section>
   <div class="envoltorio">
     <div class="precio">
-      <span class="cinta">Precio de lanzamiento</span>
-      <div class="num" style="margin-top:18px">19,90 €</div>
-      <p class="nota">Menos que una cena. Esta noche lo tienes. Mañana empiezas.</p>
+      <span class="cinta">100 % gratis</span>
+      <div class="num" style="margin-top:18px;font-size:clamp(48px,9vw,80px)">0 €</div>
+      <p class="nota">Ni tarjeta ni letra pequeña. Solo tu correo.</p>
       <ul>
-        <li>El método completo, paso a paso</li>
-        <li>Qué vender, cómo montarlo y cómo cobrarlo cada mes</li>
-        <li>Mensajes y textos listos para copiar</li>
-        <li>Bonus: tu copiloto de IA</li>
-        <li>Acceso inmediato en cuanto se abra</li>
+        <li>Los 13 secretos, listos para copiar y pegar</li>
+        <li>Botón de copiar en cada uno</li>
+        <li>Para ChatGPT, Claude, Gemini o la IA que uses</li>
+        <li>Acceso inmediato, ahora mismo</li>
       </ul>
-      <a href="#apuntarme"><button class="cta" type="button" style="max-width:360px;width:100%">Quiero saber el secreto</button></a>
-      <p class="legal-form" style="margin-top:14px">Se abre en enero. Apúntate a la lista y te avisamos los primeros.</p>
+      <a href="#apuntarme"><button class="cta" type="button" style="max-width:360px;width:100%">Quiero mis 13 secretos</button></a>
     </div>
   </div>
 </section>
@@ -171,24 +181,23 @@
 <section>
   <div class="envoltorio">
     <h2 class="titulo">Preguntas <span>frecuentes</span></h2>
-    <details><summary>¿Tengo que saber de informática o programar?</summary><p>No. Está explicado paso a paso, pantalla a pantalla, como un manual de instrucciones. Y si te atascas, el copiloto de IA te lo resuelve.</p></details>
-    <details><summary>¿Necesito invertir dinero?</summary><p>Casi nada. Las herramientas que se usan cuestan unos pocos euros al mes, y puedes empezar con lo mínimo hasta tener tus primeros clientes.</p></details>
-    <details><summary>¿Qué recibo exactamente?</summary><p>Una guía digital (PDF) con el método completo: qué vender, cómo montarlo en un día, cómo conseguir clientes y qué cobrarles, con todos los textos listos para copiar y el bonus del copiloto de IA.</p></details>
-    <details><summary>¿Cuándo se abre?</summary><p>En enero. Los que estén en la lista reciben el aviso antes que nadie.</p></details>
-    <details><summary>¿Funciona de verdad?</summary><p>Es un negocio real que ya está funcionando hoy. Pero no es magia: te damos el método y los textos, y el que lo aplica eres tú. La pregunta no es si funciona. La pregunta es si te atreves.</p></details>
+    <details><summary>¿De verdad es gratis?</summary><p>Sí. Dejas tu correo y entras directamente a los 13 secretos. No pedimos tarjeta ni nada más.</p></details>
+    <details><summary>¿Tengo que saber de informática?</summary><p>No. Cada secreto es un texto que copias con un botón y pegas en tu IA. Si sabes mandar un WhatsApp, sabes usarlos.</p></details>
+    <details><summary>¿Qué IA necesito?</summary><p>Cualquiera: ChatGPT, Claude, Gemini o Copilot. Todas tienen versión gratuita.</p></details>
+    <details><summary>¿Qué haréis con mi correo?</summary><p>Mandarte los secretos y, de vez en cuando, algún truco nuevo. Puedes darte de baja con un clic.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="envoltorio">
-    <h2>¿Te atreves a <span style="color:var(--oro)">abrirlo</span>?</h2>
-    <p class="intro">Apúntate ahora. En enero, los de la lista lo abren antes que nadie.</p>
+    <h2>Tus 13 secretos te <span style="color:var(--oro)">están esperando</span></h2>
+    <p class="intro">Deja tu correo y ábrelos ahora mismo. Gratis.</p>
     <div class="caja-lista" style="margin:0 auto">
       <form class="formu">
         <input type="email" name="email" placeholder="Tu correo electrónico" required autocomplete="email">
-        <button class="cta" type="submit">Avísame primero</button>
+        <button class="cta" type="submit">Quiero mis 13 secretos</button>
       </form>
-      <p class="ok">✅ ¡Dentro! Te avisaremos antes que a nadie.</p>
+      <p class="ok">✅ ¡Dentro! Abriendo tus secretos…</p>
       <p class="error">No se ha podido guardar. Revisa el correo e inténtalo de nuevo.</p>
     </div>
   </div>
@@ -199,7 +208,7 @@
   <div style="margin-top:8px"><a href="/aviso-legal.html">Aviso legal</a>·<a href="/privacidad.html">Privacidad</a></div>
   <div style="margin-top:12px;max-width:640px;margin-left:auto;margin-right:auto">Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</div>
 </footer>
-<div class="fijo"><a href="#apuntarme">🔒 Avísame primero</a></div>
+<div class="fijo"><a href="#apuntarme">🎁 Mis 13 secretos gratis</a></div>
 
 <script>
   var v = document.getElementById('vid'), b = document.getElementById('sonido');
@@ -208,11 +217,11 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var caja = f.parentNode, ok = caja.querySelector('.ok'), er = caja.querySelector('.error'), bt = f.querySelector('button');
-      ok.style.display = er.style.display = 'none'; bt.disabled = true; bt.textContent = 'Guardando…';
+      ok.style.display = er.style.display = 'none'; bt.disabled = true; bt.textContent = 'Abriendo…';
       fetch('/api/avisame', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: f.email.value, origen: location.search.slice(1) || 'directo' }) })
-        .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; ok.style.display = 'block'; try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} })
-        .catch(function () { er.style.display = 'block'; bt.disabled = false; bt.textContent = 'Avísame primero'; });
+        .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; ok.style.display = 'block'; try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} setTimeout(function () { location.href = '/regalo?dentro=1'; }, 700); })
+        .catch(function () { er.style.display = 'block'; bt.disabled = false; bt.textContent = 'Quiero mis 13 secretos'; });
     });
   });
 </script>
