@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Gracias! Tu guía · Secretos IA</title>
+<meta name="description" content="Descarga tu guía.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="¡Gracias! Tu guía · Secretos IA">
+<meta property="og:image" content="https://secretosia.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<style>
+  :root { --oro: #fbbf24; --oro2: #f59e0b; --fondo: #07060a; --texto: #e7e5e4; --gris: #a8a29e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fondo); color: var(--texto); font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.55; }
+  body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% -10%, rgba(251,191,36,.16), transparent 60%); pointer-events: none; z-index: -1; }
+  .envoltorio { max-width: 720px; margin: 0 auto; padding: 0 20px 60px; }
+  .marca { padding: 22px 0; letter-spacing: .28em; font-size: 13px; color: var(--oro); font-weight: 800; }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; font-weight: 900; margin: 10px 0 12px; }
+  h1 span { background: linear-gradient(90deg, #fde68a, var(--oro), var(--oro2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #d6d3d1; font-size: 18px; margin-bottom: 28px; }
+  .secreto { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(251,191,36,.3); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+  .num { color: var(--oro); font-weight: 900; font-size: 13px; letter-spacing: .18em; }
+  .secreto h2 { font-size: 22px; margin: 6px 0 6px; }
+  .secreto .para { color: var(--gris); font-size: 15.5px; margin-bottom: 12px; }
+  .prompt { background: #0c0a09; border: 1px solid #44403c; border-radius: 12px; padding: 16px; font-size: 16px; color: #fff; white-space: pre-wrap; }
+  .prompt em { color: var(--oro); font-style: normal; }
+  .copiar { margin-top: 12px; width: 100%; padding: 14px; border: 0; border-radius: 12px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; font-size: 16px; cursor: pointer; }
+  .truco { color: #d6d3d1; font-size: 15px; margin-top: 10px; }
+  .lista { margin-top: 34px; background: rgba(255,255,255,.04); border: 1px solid rgba(251,191,36,.45); border-radius: 18px; padding: 24px; }
+  .lista h3 { font-size: 22px; margin-bottom: 6px; }
+  .lista p { color: var(--gris); margin-bottom: 14px; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=email] { flex: 1 1 230px; padding: 16px 18px; border-radius: 12px; border: 1px solid #44403c; background: #0c0a09; color: #fff; font-size: 17px; }
+  button.cta { flex: 1 1 200px; padding: 16px 22px; border: 0; border-radius: 12px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; font-size: 17px; cursor: pointer; }
+  .legal-form { font-size: 12.5px; color: #78716c; margin-top: 10px; }
+  .legal-form a { color: #a8a29e; }
+  .ok { display: none; color: #86efac; font-weight: 700; margin-top: 12px; }
+  .error { display: none; color: #fca5a5; margin-top: 12px; }
+  footer { text-align: center; color: #78716c; font-size: 13px; padding: 30px 0; }
+  footer a { color: #a8a29e; margin: 0 6px; }
+
+  .precio { display:flex; align-items:baseline; gap:12px; margin: 8px 0 18px; }
+  .precio b { font-size: 46px; color: #fff; } .precio span { color: var(--gris); }
+  .comprar { display:block; text-align:center; text-decoration:none; padding: 18px 22px; border-radius: 14px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color:#1c1003; font-weight:900; font-size:19px; }
+  .puntos { list-style:none; margin: 18px 0 24px; } .puntos li { padding: 9px 0 9px 32px; position:relative; color:#e7e5e4; font-size:17px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .puntos li::before { content:'🔒'; position:absolute; left:0; }
+  .seguro { color: var(--gris); font-size: 14px; text-align:center; margin-top: 12px; }
+  .caja { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(251,191,36,.35); border-radius: 18px; padding: 24px; margin: 22px 0; }
+</style>
+</head>
+<body>
+<div class="envoltorio">
+<div class="marca">SECRETOS IA</div>
+
+<h1>¡Gracias! <span>Ya es tuya</span> 🔒</h1>
+<p class="sub">Tu guía «El Secreto de la IA para ser rentable» está lista. También te la hemos mandado por correo (revisa la carpeta de spam si no la ves).</p>
+<div class="caja">
+  <a class="comprar" id="descargar" href="#">Descargar la guía (PDF)</a>
+  <p class="seguro" id="nota">Si el botón no funciona, espera un minuto y vuelve a intentarlo, o escríbenos a hola@secretosia.com.</p>
+</div>
+<p class="sub" style="font-size:16px">Mientras, tienes los <a href="/regalo" style="color:var(--oro)">13 secretos gratis</a> para empezar ya. Y síguenos en Instagram y YouTube como <b>@secretosia.oficial</b>: cada día un secreto nuevo.</p>
+<script>
+  var s = new URLSearchParams(location.search).get('s');
+  var b = document.getElementById('descargar');
+  if (s) b.href = 'https://app.drakarsia.com/api/pago?accion=descarga&s=' + encodeURIComponent(s);
+  else { b.style.display = 'none'; document.getElementById('nota').textContent = 'No encontramos tu compra en este enlace. Abre el correo que te hemos enviado o escríbenos a hola@secretosia.com.'; }
+</script>
+
+<footer>© 2026 Secretos IA (marca de Drakarsia, S.L.) · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a><br>Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</footer>
+</div>
+</body>
+</html>
