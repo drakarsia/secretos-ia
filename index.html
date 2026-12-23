@@ -93,7 +93,7 @@
 </head>
 <body>
 <div class="envoltorio">
-  <div class="marca"><b>SECRETOS IA</b><span><a href="https://app.drakarsia.com/api/pago?accion=guia" style="color:var(--oro);font-weight:800;margin-right:18px">🔒 Comprar el secreto · 9,99 €</a><a href="#apuntarme">13 secretos gratis →</a></span></div>
+  <div class="marca"><b>SECRETOS IA</b><span><a href="https://app.drakarsia.com/api/pago?accion=guia" style="color:var(--oro);font-weight:800;margin-right:18px">🎄 Oferta de Navidad · 9,99 €</a><a href="#apuntarme">13 secretos gratis →</a></span></div>
 
   <div class="portada">
     <div>
@@ -106,7 +106,7 @@
         <li style="padding:6px 0 6px 30px;position:relative;color:#e7e5e4;font-size:16.5px">🔒 Cómo conseguir clientes que te pagan cada mes</li>
       </ul>
       <div style="margin-top:22px;max-width:560px;border:1px solid rgba(251,191,36,.6);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(251,191,36,.10),rgba(255,255,255,.02))">
-        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-size:46px;color:#fff;line-height:1">9,99 €</b><span style="color:var(--gris)">pago único · IVA incluido · PDF al momento</span></div>
+        <div class="navidad" style="margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:15.5px;line-height:1.4;text-align:center">🎄 <b>OFERTA DE NAVIDAD</b> · 9,99 € solo hasta el 7 de enero · <b>después, 49,99 €</b><br><span style="font-size:14px;opacity:.95">⏳ Termina en <b data-fin>…</b></span></div><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-size:46px;color:#fff;line-height:1">9,99 €</b><span style="color:var(--gris)">pago único · IVA incluido · PDF al momento</span></div>
         <a href="https://app.drakarsia.com/api/pago?accion=guia" style="display:block;text-align:center;text-decoration:none;padding:18px 22px;border-radius:14px;background:linear-gradient(90deg,var(--oro),var(--oro2,#f59e0b));color:#1c1003;font-weight:900;font-size:19px">Quiero el secreto · 9,99 €</a>
         <p style="text-align:center;color:var(--gris);font-size:13.5px;margin-top:10px">🔒 Pago seguro con tarjeta (Stripe) · Te llega también por correo</p>
       </div>
@@ -165,7 +165,7 @@
         <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 Cómo conseguir tus primeros clientes y qué cobrar</li>
         <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 Guía a color de 27 páginas, con plan de 30 días</li>
       </ul>
-      <div style="text-align:center;margin-bottom:16px"><b style="font-size:46px;color:#fff">9,99 €</b> <span style="color:var(--gris)">pago único · IVA incluido</span></div>
+      <div class="navidad" style="margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:15.5px;line-height:1.4;text-align:center">🎄 <b>OFERTA DE NAVIDAD</b> · 9,99 € solo hasta el 7 de enero · <b>después, 49,99 €</b><br><span style="font-size:14px;opacity:.95">⏳ Termina en <b data-fin>…</b></span></div><div style="text-align:center;margin-bottom:16px"><b style="font-size:46px;color:#fff">9,99 €</b> <span style="color:var(--gris)">pago único · IVA incluido</span></div>
       <a href="https://app.drakarsia.com/api/pago?accion=guia" style="display:block;text-align:center;text-decoration:none;padding:18px 22px;border-radius:14px;background:linear-gradient(90deg,var(--oro),var(--oro2,#f59e0b));color:#1c1003;font-weight:900;font-size:19px">Quiero el secreto definitivo · 9,99 €</a>
       <p style="text-align:center;color:var(--gris);font-size:14px;margin-top:12px">🔒 Pago seguro con tarjeta (Stripe) · PDF al momento y también por correo · <a href="/guia" style="color:var(--gris)">Más detalles</a></p>
     </div>
@@ -255,6 +255,15 @@
         .catch(function () { er.style.display = 'block'; bt.disabled = false; bt.textContent = 'Quiero mis 13 secretos'; });
     });
   });
+</script>
+<script>
+(function(){var fin=new Date('2027-01-07T23:59:59+01:00').getTime();
+function poner(){var r=fin-Date.now(),els=document.querySelectorAll('[data-fin]');
+if(r<=0){document.querySelectorAll('.navidad').forEach(function(e){e.style.display='none'});return}
+var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);
+var t=d+' días '+String(h).padStart(2,'0')+' h '+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';
+els.forEach(function(e){e.textContent=t})}
+poner();setInterval(poner,1000)})();
 </script>
 </body>
 </html>

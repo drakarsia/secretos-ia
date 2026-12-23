@@ -56,7 +56,7 @@
 <h1>El Secreto de la IA <span>para ser rentable</span></h1>
 <p class="sub">El método paso a paso para montar tu propio pequeño negocio con inteligencia artificial, desde casa y casi sin inversión. Lo que casi nadie te cuenta.</p>
 <div class="caja">
-  <div class="precio"><b>9,99 €</b><span>pago único · IVA incluido</span></div>
+  <div class="navidad" style="margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:15.5px;line-height:1.4;text-align:center">🎄 <b>OFERTA DE NAVIDAD</b> · 9,99 € solo hasta el 7 de enero · <b>después, 49,99 €</b><br><span style="font-size:14px;opacity:.95">⏳ Termina en <b data-fin>…</b></span></div><div class="precio"><b>9,99 €</b><span>pago único · IVA incluido</span></div>
   <ul class="puntos">
     <li>Qué servicio con IA puedes ofrecer a negocios de tu zona (y por qué lo necesitan)</li>
     <li>Las herramientas exactas y cuánto cuestan, sin programar</li>
@@ -73,5 +73,14 @@
 
 <footer>© 2026 Secretos IA (marca de Drakarsia, S.L.) · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a><br>Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</footer>
 </div>
+<script>
+(function(){var fin=new Date('2027-01-07T23:59:59+01:00').getTime();
+function poner(){var r=fin-Date.now(),els=document.querySelectorAll('[data-fin]');
+if(r<=0){document.querySelectorAll('.navidad').forEach(function(e){e.style.display='none'});return}
+var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);
+var t=d+' días '+String(h).padStart(2,'0')+' h '+String(m).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s';
+els.forEach(function(e){e.textContent=t})}
+poner();setInterval(poner,1000)})();
+</script>
 </body>
 </html>
