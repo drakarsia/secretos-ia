@@ -206,10 +206,11 @@ Horas libres: <em>[por ejemplo, de 9 a 14 y de 16 a 19]</em></div>
       ok.style.display = er.style.display = 'none'; bt.disabled = true; bt.textContent = 'Guardando…';
       fetch('/api/avisame', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: f.email.value, origen: 'regalo' + (location.search ? '&' + location.search.slice(1) : '') }) })
-        .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; ok.style.display = 'block'; try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} })
+        .then(function (r) { if (!r.ok) throw 0; f.style.display = 'none'; ok.style.display = 'block'; try { if (window.medir) medir('Lead'); } catch (x) {} })
         .catch(function () { er.style.display = 'block'; bt.disabled = false; bt.textContent = 'Avísame primero'; });
     });
   });
 </script>
+<script src="/medicion.js"></script>
 </body>
 </html>

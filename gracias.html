@@ -60,11 +60,17 @@
   <p class="seguro" id="nota">Si el botón no funciona, espera un minuto y vuelve a intentarlo, o escríbenos a hola@secretosia.com.</p>
 </div>
 <p class="sub" style="font-size:16px">Mientras, tienes los <a href="/regalo" style="color:var(--oro)">13 secretos gratis</a> para empezar ya. Y síguenos en Instagram y YouTube como <b>@secretosia.oficial</b>: cada día un secreto nuevo.</p>
+<script src="/medicion.js"></script>
 <script>
   var s = new URLSearchParams(location.search).get('s');
   var b = document.getElementById('descargar');
   if (s) b.href = 'https://app.drakarsia.com/api/pago?accion=descarga&s=' + encodeURIComponent(s);
-  else { b.style.display = 'none'; document.getElementById('nota').textContent = 'No encontramos tu compra en este enlace. Abre el correo que te hemos enviado o escríbenos a hola@secretosia.com.'; }
+  if (s) fetch('https://app.drakarsia.com/api/pago?accion=estado&s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.pagado) return;
+    try { if (localStorage.getItem('compra-' + s)) return; localStorage.setItem('compra-' + s, '1'); } catch (e) {}
+    medir('Purchase', { value: d.importe, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' }, s);
+  }).catch(function () {});
+  if (!s) { b.style.display = 'none'; document.getElementById('nota').textContent = 'No encontramos tu compra en este enlace. Abre el correo que te hemos enviado o escríbenos a hola@secretosia.com.'; }
 </script>
 
 <footer>© 2026 Secretos IA (marca de Drakarsia, S.L.) · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a><br>Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</footer>
