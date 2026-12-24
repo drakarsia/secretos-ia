@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu kit de IA · Secretos IA</title>
+<meta name="description" content="Textos listos para copiar y pegar en ChatGPT, Claude o la IA que uses.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tu kit de IA, listo para copiar">
+<meta property="og:image" content="https://www.secretosia.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<style>
+:root{--oro:#fbbf24;--oro2:#f59e0b}*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07060a;color:#e7e5e4;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:0 20px 60px}
+.marca{padding:22px 0;letter-spacing:.28em;font-size:13px;color:var(--oro);font-weight:800}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.08;font-weight:900;margin:6px 0 12px}
+.sub{color:#d6d3d1;font-size:18px;margin-bottom:26px}
+.t{background:rgba(255,255,255,.04);border:1px solid rgba(251,191,36,.3);border-radius:18px;padding:20px;margin-bottom:18px}
+.t h2{font-size:21px;margin-bottom:12px}
+.p{background:#0c0a09;border:1px solid #44403c;border-radius:12px;padding:16px;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.p em{color:var(--oro);font-style:normal}
+button,.boton{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--oro),var(--oro2));color:#1c1003;font:900 17px Inter,system-ui,Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.c{color:#d6d3d1;font-size:15px;margin-top:10px}
+.nota{color:#d6d3d1;font-size:15px;margin-bottom:18px}
+.guia{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-top:34px;border:1px solid var(--oro);border-radius:18px;padding:20px;background:rgba(251,191,36,.07)}
+.guia img{width:100%;border-radius:8px}.guia h3{font-size:21px;line-height:1.2;margin-bottom:6px}.guia .boton{grid-column:1/-1;margin:0}
+.otros{margin-top:34px}.otros a{display:inline-block;color:#fde68a;border:1px solid #57534e;border-radius:99px;padding:10px 16px;margin:8px 6px 0 0;text-decoration:none}
+footer{text-align:center;color:#a8a29e;font-size:13px;padding:34px 0}footer a{color:#a8a29e;margin:0 6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">SECRETOS IA</div>
+  <h1 id="tit">Tu kit de IA</h1>
+  <p class="sub" id="sub">Copia cada texto, cambia lo que está entre corchetes y pégalo en ChatGPT, Claude o la IA que uses.</p>
+  <div id="textos"></div>
+  <p class="nota" id="nota" hidden></p>
+  <section class="guia">
+    <img src="/img/portada.webp" alt="Portada de la guía El Secreto de la IA para ser rentable">
+    <div><h3>¿Y si la usas para montar tu propio negocio?</h3><p>La guía de 27 páginas, paso a paso y desde cero. 9,99 € hasta el 7 de enero; después, 49,99 €.</p></div>
+    <a class="boton" id="ir" href="/guia">Ver la guía</a>
+  </section>
+  <div class="otros"><strong>Más kits gratis</strong><div id="otros"></div></div>
+  <footer>© 2026 Secretos IA<br><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a></footer>
+</main>
+<script src="/medicion.js"></script>
+<script>
+(async function () {
+  var k = (new URLSearchParams(location.search).get('k') || '').toLowerCase().replace(/[^a-z]/g, '');
+  var d = await (await fetch('/kits.json')).json(), kit = d[k], $ = function (i) { return document.getElementById(i); };
+  if (kit) {
+    document.title = kit.titulo + ' · Secretos IA';
+    $('tit').textContent = kit.titulo + ' ' + kit.emoji; $('sub').textContent = kit.sub + ' Cambia lo que está entre corchetes y pégalo en la IA que uses.';
+    $('ir').href = '/guia?utm_source=kit&utm_campaign=' + k;
+    if (kit.nota) { $('nota').hidden = false; $('nota').textContent = kit.nota; }
+    kit.textos.forEach(function (x) {
+      var s = document.createElement('section'); s.className = 't'; s.innerHTML = '<h2></h2><div class="p"></div><button type="button">Copiar</button><p class="c"></p>';
+      s.children[0].textContent = x[0]; s.children[3].textContent = '💡 ' + x[2];
+      x[1].split(/(\[[^\]]+\])/).forEach(function (y) { var n = y[0] === '[' ? document.createElement('em') : document.createTextNode(''); n.textContent = y; s.children[1].appendChild(n); });
+      s.children[2].onclick = function () { var b = this; navigator.clipboard.writeText(x[1]).then(function () { b.textContent = 'Copiado'; }, function () { var r = document.createRange(); r.selectNodeContents(s.children[1]); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Mantén pulsado el texto para copiarlo'; }); setTimeout(function () { b.textContent = 'Copiar'; }, 2500); };
+      $('textos').appendChild(s);
+    });
+  }
+  Object.keys(d).forEach(function (o) { if (o === k) return; var a = document.createElement('a'); a.href = '/kit?k=' + o; a.textContent = d[o].emoji + ' ' + d[o].titulo; $('otros').appendChild(a); });
+})();
+</script>
+</body>
+</html>
