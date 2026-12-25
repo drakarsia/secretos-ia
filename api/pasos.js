@@ -1,0 +1,22 @@
+// Contador anónimo del recorrido de la página de venta: cuántas visitas llegan a cada punto y desde qué anuncio.
+// Solo suma números en la memoria (Upstash). No guarda IP, navegador, cookies ni nada de la persona, ni escribe en su móvil.
+// Los totales se leen en app.drakarsia.com/api/pago?accion=embudo (con clave).
+const PASOS = ['visita', 'indice', 'precio', 'pagar'];
+const ORIGENES = ['la_rueda', 'dos_vecinos'];
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).end();
+  const paso = String(req.query.p || '');
+  const o = String(req.query.o || '');
+  if (!PASOS.includes(paso)) return res.status(400).end();
+  if (/bot|crawl|spider|facebookexternalhit|headless|preview/i.test(String(req.headers['user-agent'] || ''))) return res.status(204).end();
+  const origen = ORIGENES.includes(o) ? o : 'otros';
+  const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  try {
+    await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(['HINCRBY', 'guia:pasos:' + dia, origen + ':' + paso, 1]) });
+  } catch (e) { console.error('pasos', e.message); }
+  return res.status(204).end();
+}
