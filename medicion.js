@@ -19,9 +19,9 @@
   function aviso() {
     if (document.getElementById('ck')) return;
     var d = document.createElement('div'); d.id = 'ck'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:560px;margin:0 auto;background:#1b0f33;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;color:#e7e5e4;font:14px/1.45 system-ui,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)';
-    var b = 'flex:1;padding:12px;border-radius:10px;font:700 15px system-ui,Arial,sans-serif;cursor:pointer;border:1px solid #fbbf24;background:#fbbf24;color:#1c1003';
-    d.innerHTML = '<p style="margin:0 0 10px">Usamos cookies de Meta para saber si nuestros anuncios funcionan. Solo si aceptas. <a href="/privacidad.html#cookies" style="color:#fbbf24">Más información</a></p>'
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:560px;margin:0 auto;background:#1b0f33;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 12px;color:#e7e5e4;font:13px/1.35 system-ui,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)';
+    var b = 'flex:1;padding:10px;border-radius:9px;font:700 14px system-ui,Arial,sans-serif;cursor:pointer;border:1px solid #fbbf24;background:#fbbf24;color:#1c1003';
+    d.innerHTML = '<p style="margin:0 0 8px">¿Nos dejas usar cookies de Meta para saber si nuestros anuncios funcionan? <a href="/privacidad.html#cookies" style="color:#fbbf24">Más info</a></p>'
       + '<div style="display:flex;gap:10px"><button type="button" id="ck-no" style="' + b + '">Rechazar</button><button type="button" id="ck-si" style="' + b + '">Aceptar</button></div>';
     document.body.appendChild(d);
     document.getElementById('ck-si').onclick = function () { guardar('si'); d.remove(); cargar(); };

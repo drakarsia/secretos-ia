@@ -9,112 +9,181 @@
 <meta property="og:description" content="El método paso a paso para montar tu propio pequeño negocio con inteligencia artificial, desde casa.">
 <meta property="og:image" content="https://secretosia.com/og.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<!-- La portada cambia según el anuncio del que viene la persona (utm_content): Dos vecinos o La rueda (por defecto) -->
+<script>if(/utm_content=dos_vecinos/.test(location.search))document.documentElement.className='vecinos'</script>
 <style>
-  :root { --oro:#fbbf24; --fondo:#120726; --panel:#1f0f3d; --linea:rgba(255,255,255,.13); --texto:#f1ecfa; --gris:#b9aed0; }
+  @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
+  :root { --oro:#ffc02e; --noche:#0e0620; --morado:#1d0d3a; --linea:rgba(255,255,255,.14); --texto:#f3eefb; --gris:#beb3d4; --papel:#fff8e7; --tinta:#1b1030; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--fondo); color:var(--texto); font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif; font-size:18px; line-height:1.5; padding-bottom:96px; }
-  .oferta { position:sticky; top:0; z-index:20; background:#c81e1e; color:#fff; text-align:center; font-size:14.5px; font-weight:700; padding:8px 8px; line-height:1.35; }
-  .oferta b { font-variant-numeric:tabular-nums; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { background:var(--noche); color:var(--texto); font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; font-size:18px; line-height:1.5; padding-bottom:90px; }
+  a:focus-visible, summary:focus-visible { outline:3px solid #fff; outline-offset:3px; }
   .w { max-width:640px; margin:0 auto; padding:0 20px; }
-  .hero { text-align:center; padding-top:26px; background:radial-gradient(ellipse at 50% 30%, #4a1a86 0%, transparent 65%); }
-  .hero img.portada { width:min(40vw,200px); height:auto; border-radius:8px; transform:rotate(-3deg); box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 70px rgba(251,191,36,.28); }
-  h1 { font-size:clamp(34px,9.4vw,52px); line-height:1.04; letter-spacing:-.025em; font-weight:900; margin:22px 0 10px; }
+  .oferta { position:sticky; top:0; z-index:20; background:#c81e1e; color:#fff; text-align:center; font-size:14.5px; font-weight:700; padding:7px 8px; line-height:1.35; }
+  .oferta b { font-variant-numeric:tabular-nums; }
+  h1, h2, .num { font-family:"Archivo Black","Arial Black","Inter",sans-serif; font-weight:400; letter-spacing:-.025em; }
   h1 em, h2 em { font-style:normal; color:var(--oro); }
-  .sub { color:#ded5ee; font-size:18px; }
-  .precio { display:flex; justify-content:center; align-items:center; gap:14px; margin:20px 0 14px; text-align:left; }
-  .precio b { white-space:nowrap; font-size:54px; font-weight:900; letter-spacing:-.04em; line-height:1; color:#fff; }
-  .precio span { font-size:15px; line-height:1.35; color:#ded5ee; }
-  .cta { display:block; text-align:center; text-decoration:none; background:var(--oro); color:#1c1003; font-weight:900; font-size:21px; padding:20px 18px; border-radius:14px; box-shadow:0 10px 34px rgba(251,191,36,.32); }
-  .cta:hover { background:#ffd04f; } .cta:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-  .seguro { font-size:14.5px; color:var(--gris); margin-top:12px; text-align:center; }
-  section { padding:56px 0 0; }
-  h2 { font-size:clamp(28px,7.4vw,38px); line-height:1.1; letter-spacing:-.02em; font-weight:900; margin-bottom:16px; }
+  h2 { font-size:clamp(29px,8.2vw,42px); line-height:1.06; margin-bottom:14px; text-wrap:balance; }
+  section { padding-top:64px !important; }
+  p + p { margin-top:12px; }
+
+  /* Portada */
+  .hero { position:relative; max-width:640px; margin:0 auto; }
+  .hero .img { display:block; width:100%; height:clamp(190px,40vh,430px); object-fit:cover; object-position:50% 38%; -webkit-mask-image:linear-gradient(#000 68%,transparent); mask-image:linear-gradient(#000 68%,transparent); }
+  .hero .texto { padding:0 20px; margin-top:-58px; position:relative; text-align:center; }
+  h1 { font-size:clamp(35px,10vw,56px); line-height:1; text-wrap:balance; }
+  .sub { font-size:17.5px; line-height:1.42; color:#e6def3; margin:10px 0 16px; }
+  .cta { display:block; text-align:center; text-decoration:none; background:var(--oro); color:#1c1003; font-weight:900; font-size:20px; line-height:1.2; padding:19px 16px; border-radius:14px; box-shadow:0 8px 0 #a86b00, 0 20px 40px rgba(255,192,46,.25); transition:transform .1s, box-shadow .1s; }
+  .cta:active { transform:translateY(6px); box-shadow:0 2px 0 #a86b00; }
+  .seguro { font-size:14.5px; color:var(--gris); margin-top:20px; text-align:center; }
+  html:not(.vecinos) .solo-vecinos, html.vecinos .solo-marcos { display:none !important; }
+
+  /* Historia */
+  .tira { display:grid; grid-auto-flow:column; grid-auto-columns:72%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 14px; scrollbar-width:none; max-width:640px; margin:0 auto; }
+  .tira::-webkit-scrollbar { display:none; }
+  .tira figure { position:relative; scroll-snap-align:center; border-radius:18px; overflow:hidden; aspect-ratio:3/4.4; background:#000; }
+  .tira img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tira figcaption { position:absolute; inset:auto 0 0; padding:70px 16px 16px; font-weight:800; font-size:19px; line-height:1.25; color:#fff; background:linear-gradient(transparent,rgba(8,2,20,.94) 55%); }
+
   .foto { width:100%; height:auto; display:block; border-radius:18px; margin:0 0 20px; }
-  .dos { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }
-  .dos div { border-radius:16px; padding:18px 16px; font-size:16.5px; line-height:1.45; }
-  .dos .no { background:#1a1430; color:#a9a2bd; } .dos .si { background:#3a1a10; color:#ffe9b8; border:1px solid rgba(251,191,36,.5); }
-  .dos strong { display:block; font-size:18px; margin-bottom:6px; color:#fff; }
-  .lleva { list-style:none; } .lleva li { padding:18px 0; border-top:1px solid var(--linea); }
-  .lleva strong { display:block; font-size:20px; line-height:1.25; color:#fff; } .lleva span { color:var(--gris); font-size:16.5px; }
+  .claro { background:var(--morado); border-left:5px solid var(--oro); border-radius:0 16px 16px 0; padding:22px 20px; font-size:19px; line-height:1.48; }
+
+  /* Índice censurado */
+  .papel { background:var(--papel); color:var(--tinta); margin-top:68px; padding:48px 0 52px; }
+  .papel h2 em { color:#b3261e; }
+  .papel > .w > p { color:#54476b; }
+  .indice { list-style:none; margin:22px 0 26px; }
+  .indice li { display:flex; gap:14px; padding:15px 0; border-top:1.5px solid rgba(27,16,48,.16); }
+  .indice .n { font-family:"Archivo Black","Arial Black",sans-serif; font-size:19px; line-height:1.4; color:#b3261e; min-width:30px; }
+  .indice strong { display:block; font-size:18.5px; line-height:1.35; }
+  .indice div > span { display:block; font-size:16px; line-height:1.4; color:#5d5073; margin-top:2px; }
+  .tapa { display:inline-block; width:calc(var(--n)*.62em); max-width:100%; height:.95em; background:var(--tinta); border-radius:3px; vertical-align:-.12em; }
+  .papel .cta { box-shadow:0 8px 0 #a86b00; }
+
+  .dos { display:grid; gap:12px; margin-top:8px; }
+  .dos > div { border-radius:16px; padding:20px; background:var(--morado); }
+  .dos .si { border:1.5px solid rgba(255,192,46,.55); }
+  .dos strong { display:block; font-size:19px; margin-bottom:8px; }
+  .dos ul { list-style:none; } .dos li { padding:5px 0 5px 28px; position:relative; font-size:17px; line-height:1.42; color:#ded5ee; }
+  .dos li::before { position:absolute; left:0; content:'✓'; color:var(--oro); font-weight:900; } .dos .no li::before { content:'✕'; color:#ff8a80; }
+
+  .caja { margin-top:64px; background:var(--papel); color:var(--tinta); border-radius:22px; padding:30px 22px 26px; text-align:center; }
+  .caja .portada { width:150px; height:auto; border-radius:6px; transform:rotate(-4deg); margin:-64px auto 16px; display:block; box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .caja .num { font-size:70px; line-height:1; letter-spacing:-.05em; }
+  .caja .luego { font-weight:800; color:#b3261e; margin:6px 0 16px; }
+  .caja ul { list-style:none; text-align:left; margin:0 0 22px; } .caja li { padding:9px 0 9px 30px; position:relative; border-top:1px solid rgba(27,16,48,.13); font-size:17px; line-height:1.4; } .caja li::before { content:'✓'; position:absolute; left:4px; font-weight:900; color:#1a7f37; }
+  .caja .seguro { color:#5d5073; }
+
   details { border-top:1px solid var(--linea); } details:last-of-type { border-bottom:1px solid var(--linea); }
-  summary { cursor:pointer; list-style:none; padding:18px 34px 18px 0; font-weight:800; font-size:18.5px; position:relative; } summary::-webkit-details-marker { display:none; }
-  summary::after { content:'+'; position:absolute; right:6px; top:12px; font-size:28px; color:var(--oro); font-weight:400; } details[open] summary::after { content:'–'; }
-  details p { color:#d5cbe6; padding:0 0 18px; font-size:17px; }
-  .final { margin-top:60px; padding:44px 22px; border-radius:24px; text-align:center; background:linear-gradient(170deg,#55209b,#2a0f55); }
-  .final .portada { width:150px; height:auto; border-radius:6px; transform:rotate(-3deg); box-shadow:0 18px 40px rgba(0,0,0,.5); margin-bottom:22px; }
-  .barra { position:fixed; left:0; right:0; bottom:0; z-index:15; background:rgba(18,7,38,.97); border-top:1px solid var(--linea); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); transform:translateY(110%); transition:transform .25s; }
-  .barra.ver { transform:none; } .barra .in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px; }
-  .barra b { font-size:25px; font-weight:900; white-space:nowrap; } .barra .cta { flex:1; font-size:18px; padding:15px 10px; box-shadow:none; }
-  footer { color:var(--gris); font-size:14px; text-align:center; padding:44px 0 20px; } footer a { color:#d5cbe6; }
-  .letra { font-size:15px; color:var(--gris); margin-top:26px; }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .barra { transition:none; } }
+  summary { cursor:pointer; list-style:none; padding:18px 36px 18px 0; font-weight:800; font-size:18.5px; line-height:1.3; position:relative; } summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; position:absolute; right:6px; top:10px; font-size:28px; color:var(--oro); font-weight:400; } details[open] summary::after { content:'–'; }
+  details p { color:#d9d0e8; padding:0 0 18px; font-size:17px; }
+
+  .final { position:relative; margin:72px auto 0; max-width:640px; min-height:560px; display:flex; flex-direction:column; justify-content:flex-end; padding:0 20px 44px; text-align:center; background:linear-gradient(transparent 25%,rgba(14,6,32,.93) 62%,var(--noche)),url(/img/m-puerta.webp) 60% 45%/cover; }
+  .barra { position:fixed; left:0; right:0; bottom:0; z-index:15; background:rgba(14,6,32,.97); border-top:1px solid var(--linea); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); transform:translateY(110%); transition:transform .25s; }
+  .barra.ver { transform:none; } body:has(#ck) .barra { transform:translateY(110%); }
+  .barra .in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+  .barra b { font-size:24px; font-weight:900; white-space:nowrap; } .barra .cta { flex:1; font-size:18px; padding:15px 10px; box-shadow:none; }
+  footer { color:var(--gris); font-size:14px; text-align:center; padding:30px 0 20px; } footer a { color:#d9d0e8; }
+  .letra { margin-bottom:18px; font-size:15px; color:var(--gris); text-align:center; }
+  @media (max-height:700px) and (max-width:699px) { .hero .img { height:30vh; min-height:165px; } h1 { font-size:33px; } .sub { font-size:16px; margin:8px 0 12px; } .hero .cta { padding:16px 14px; } }
+  @media (min-width:700px) { .tira { grid-auto-columns:1fr; overflow:visible; } .tira figcaption { font-size:17px; padding:60px 14px 14px; } .dos { grid-template-columns:1fr 1fr; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .barra, .cta { transition:none; } }
 </style>
 </head>
 <body>
 <div class="oferta navidad">🎄 9,99 € hasta el 7 de enero, luego 49,99&nbsp;€<br>Quedan <b data-fin>…</b></div>
 
-<header class="hero"><div class="w">
-  <img class="portada" src="/img/portada.webp" width="560" height="792" alt="Portada de la guía «El Secreto de la IA para ser rentable»">
-  <h1>Esta noche lo lees. <em>Mañana empiezas.</em></h1>
-  <p class="sub">«El Secreto de la IA para ser rentable»: el método paso a paso para montar tu propio pequeño negocio con inteligencia artificial, desde casa y casi sin inversión.</p>
-  <div class="precio"><b>9,99&nbsp;€</b><span>Un solo pago, IVA incluido.<br><span class="navidad">Desde el 8 de enero, 49,99&nbsp;€.</span></span></div>
-  <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a>
-  <p class="seguro">🔒 Pago seguro con Stripe. La descargas al momento en tu móvil.</p>
-</div></header>
+<header class="hero">
+  <img class="img solo-marcos" src="/img/m-rompe.webp" width="800" height="896" alt="Marcos sale de un salto de una rueda de hámster gigante que se rompe en pedazos">
+  <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
+  <div class="texto">
+    <h1 class="solo-marcos">Sal de la rueda. <em>Esta misma noche.</em></h1>
+    <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
+    <p class="sub">La guía que te enseña a montar tu propio pequeño negocio con inteligencia artificial. Desde casa y clic a clic, aunque empieces de cero.</p>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero saberlo · 9,99&nbsp;€</a>
+    <p class="seguro">Un solo pago. La descargas al momento en tu móvil.</p>
+  </div>
+</header>
 
-<main class="w">
-  <section>
-    <img class="foto" src="/img/vecinos.webp" width="900" height="736" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada" loading="lazy">
-    <h2>Dos vecinos. La misma noche. <em>El mismo móvil.</em></h2>
-    <div class="dos">
-      <div class="no"><strong>Él</strong>Pasa dos horas mirando vídeos de gente que usa la IA. Mañana hará lo mismo.</div>
-      <div class="si"><strong>Ella</strong>Abre una guía de 27 páginas. Mañana tendrá el primer paso hecho.</div>
+<main>
+  <section class="solo-marcos">
+    <div class="w"><h2>Lo que le pasó <em>a Marcos</em></h2></div>
+    <div class="tira" tabindex="0" aria-label="La historia de Marcos en tres escenas">
+      <figure><img src="/img/m-rueda.webp" width="640" height="1147" loading="lazy" alt="Marcos corre dentro de una rueda de hámster en la oficina mientras su jefe descansa"><figcaption>Diez años corriendo en una rueda que no es suya.</figcaption></figure>
+      <figure><img src="/img/m-noche.webp" width="640" height="1147" loading="lazy" alt="De noche, en su cocina, del móvil de Marcos sale una luz dorada"><figcaption>Una noche descubre un secreto que nadie le había contado.</figcaption></figure>
+      <figure><img src="/img/m-libre.webp" width="640" height="1147" loading="lazy" alt="Marcos, al amanecer, con su portátil en la terraza"><figcaption>Sigue madrugando. Pero ahora, el negocio es suyo.</figcaption></figure>
     </div>
-    <p style="margin-top:20px">La inteligencia artificial es la misma para los dos. Lo que cambia es que ella sabe qué montar con ella y por dónde se empieza.</p>
+  </section>
+  <section class="solo-vecinos w">
+    <h2>Dos vecinos. <em>El mismo móvil.</em></h2>
+    <p>Él pasa dos horas mirando vídeos de gente que usa la IA. Mañana hará lo mismo. Ella abre una guía de 27 páginas. Mañana tendrá el primer paso hecho.</p>
+    <p>La inteligencia artificial es la misma para los dos. Lo que cambia es que ella sabe qué montar con ella y por dónde se empieza.</p>
   </section>
 
-  <section>
-    <h2>Qué vas a tener <em>en las manos</em></h2>
-    <img class="foto" src="/img/paginas.webp" width="900" height="1248" alt="Páginas interiores de la guía, desenfocadas" loading="lazy">
-    <ul class="lleva">
-      <li><strong>El servicio exacto</strong><span>Qué ofrecer con IA a los negocios de tu zona, y por qué lo necesitan.</span></li>
-      <li><strong>El montaje, clic a clic</strong><span>Pensado para hacerlo en un día, sin programar y sin saber de informática.</span></li>
-      <li><strong>Los textos ya escritos</strong><span>Copias y pegas. También el de tu copiloto: tu propia IA te va diciendo el paso siguiente.</span></li>
-      <li><strong>Cómo conseguir tus primeros clientes</strong><span>Mensajes, guiones y qué contestar cuando te digan que no.</span></li>
-      <li><strong>Qué cobrar y lo legal básico</strong><span>Precios orientativos y lo que tienes que tener en regla.</span></li>
-      <li><strong>Tu plan de 30 días</strong><span>Qué hacer cada semana para no quedarte a medias.</span></li>
+  <section class="w">
+    <h2>¿Y qué se monta, <em>exactamente?</em></h2>
+    <p class="claro">Un servicio hecho con inteligencia artificial que les resuelve un problema diario a los negocios de tu zona. Tú se lo montas, se lo dejas funcionando y les cobras una cuota por mantenerlo.</p>
+    <p style="margin-top:18px">Nada de criptomonedas, de apuestas ni de convencer a tus amigos para que entren. Un servicio de verdad, para clientes de verdad. Cuál es, lo sabes nada más abrirla.</p>
+  </section>
+
+  <div class="papel"><div class="w">
+    <h2>Esto es lo que hay dentro. <em>Casi todo.</em></h2>
+    <p>Es el índice de la guía. Hemos tapado lo que descubres al abrirla.</p>
+    <ul class="indice"><li><span class="n">01</span><div><strong>Por qué los negocios de tu calle necesitan <i class="tapa" style="--n:5"></i> ahora mismo</strong><span>El problema que tienen todos, y la cuenta que se hace en una servilleta.</span></div></li><li><span class="n">02</span><div><strong>Lo que vas a ofrecer: <i class="tapa" style="--n:9"></i></strong><span>La frase exacta con la que lo entiende cualquier dueño.</span></div></li><li><span class="n">03</span><div><strong>Las 3 herramientas: <i class="tapa" style="--n:4"></i> <i class="tapa" style="--n:3"></i> <i class="tapa" style="--n:4"></i></strong><span>Para qué sirve cada una y lo que cuestan.</span></div></li><li><span class="n">04</span><div><strong>El montaje, clic a clic</strong><span>Cuatro partes, A, B, C y D. Qué botón tocas y qué texto pegas.</span></div></li><li><span class="n">05</span><div><strong>Las instrucciones que lo hacen profesional</strong><span>Ya escritas. Copias, pegas y cambias el nombre.</span></div></li><li><span class="n">10</span><div><strong>Tus primeros clientes</strong><span>Dónde están, qué les escribes y qué contestas a cada «no».</span></div></li><li><span class="n">11</span><div><strong>Qué cobrar: <i class="tapa" style="--n:3"></i> de alta y <i class="tapa" style="--n:3"></i> al mes</strong><span>Precios orientativos y lo legal básico.</span></div></li><li><span class="n">12</span><div><strong>Tu plan de 30 días</strong><span>Qué haces cada semana para no quedarte a medias.</span></div></li><li><span class="n">14</span><div><strong>El texto de tu copiloto</strong><span>Lo pegas en ChatGPT, Claude o Gemini y te va guiando.</span></div></li></ul>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Destaparlo por 9,99&nbsp;€</a>
+    <p class="seguro" style="color:#5d5073">27 páginas a todo color, en PDF.</p>
+  </div></div>
+
+  <section class="w">
+    <img class="foto" src="/img/m-guia.webp" width="640" height="1147" loading="lazy" style="aspect-ratio:1/1;object-fit:cover;object-position:50% 48%" alt="Un pequeño robot le señala a Marcos el siguiente escalón de luz">
+    <h2>Si te atascas, <em>tu propia IA te guía</em></h2>
+    <p>La guía trae un texto para pegar en ChatGPT, Claude o Gemini. Desde ese momento, tu IA sabe lo que estás montando y te va diciendo el paso siguiente. Le mandas una captura de lo que ves y te contesta dónde tocar.</p>
+  </section>
+
+  <section class="w">
+    <h2>Seamos claros: <em>¿es para ti?</em></h2>
+    <div class="dos">
+      <div class="si"><strong>Sí, si…</strong><ul><li>Sabes mandar un WhatsApp y copiar y pegar.</li><li>Tienes un ordenador, una cuenta de Google y un rato libre.</li><li>Te atreves a escribir a negocios de tu zona. Los mensajes te los damos hechos.</li></ul></div>
+      <div class="no"><strong>No, si…</strong><ul><li>Buscas dinero sin hacer nada.</li><li>Quieres que alguien te prometa una cifra. Nadie serio puede.</li><li>No piensas pasar de leerla.</li></ul></div>
+    </div>
+  </section>
+
+  <div class="w"><div class="caja" id="precio">
+    <img class="portada" src="/img/portada.webp" width="560" height="792" loading="lazy" alt="Portada de la guía «El Secreto de la IA para ser rentable»">
+    <div class="num">9,99&nbsp;€</div>
+    <p class="luego navidad">El 8 de enero sube a 49,99&nbsp;€</p>
+    <ul>
+      <li>La guía completa: 27 páginas, clic a clic</li>
+      <li>Las instrucciones y los mensajes, listos para copiar</li>
+      <li>Qué contestar cuando te digan que no</li>
+      <li>El texto que convierte tu IA en tu copiloto</li>
+      <li>Tu plan de 30 días y la lista del día del montaje</li>
     </ul>
-    <a class="cta" style="margin-top:14px" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero la guía por 9,99 €</a>
-  </section>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a>
+    <p class="seguro">🔒 Pago seguro con Stripe. Un solo pago, IVA incluido.<br>Se abre la descarga al momento y te llega también por correo.</p>
+  </div></div>
 
-  <section>
-    <h2>Lo que <em>no</em> necesitas</h2>
-    <img class="foto" src="/img/ella.webp" width="900" height="968" alt="Una mujer en su cocina, de noche, asombrada con lo que lee en el móvil" loading="lazy">
-    <p><b>Ni local, ni jefe, ni carrera de informática.</b> Si sabes mandar un WhatsApp y copiar y pegar, puedes seguir la guía. Está escrita para alguien que empieza de cero.</p>
-  </section>
-
-  <section>
-    <h2>Antes de que lo preguntes</h2>
+  <section class="w">
+    <h2>Antes de que <em>lo preguntes</em></h2>
     <details><summary>¿Cómo la recibo?</summary><p>En cuanto pagas, se abre la página de descarga con tu PDF. Además te llega el enlace por correo, y te sirve siempre que lo necesites.</p></details>
     <details><summary>¿Y si no sé nada de tecnología?</summary><p>Está hecha para eso. Cada paso dice dónde pulsar y qué texto pegar, y tienes un copiloto de IA para preguntarle si te atascas.</p></details>
-    <details><summary>¿Tengo que pagar algo más?</summary><p>A nosotros, no: es un solo pago. Las herramientas que se usan para montarlo sí tienen un coste, y la guía te dice cuáles son y cuánto cuestan antes de que gastes nada.</p></details>
+    <details><summary>¿Tengo que pagar algo más?</summary><p>A nosotros, no: es un solo pago. Las herramientas que se usan para montarlo sí tienen un coste, de unos pocos euros al mes para empezar. La guía te dice cuáles son y cuánto cuestan antes de que gastes nada.</p></details>
     <details><summary>¿Cuánto voy a ganar?</summary><p>No te lo podemos prometer, y desconfía de quien lo haga. Te damos un método completo. Lo que consigas depende de ti y del trabajo que le pongas.</p></details>
     <details><summary>¿Puedo devolverla?</summary><p>Al ser un contenido digital que recibes al momento, no admite devolución una vez descargado. Si tienes cualquier problema con el pago o la descarga, escríbenos a hola@secretosia.com y lo solucionamos.</p></details>
     <details><summary>¿Quién está detrás?</summary><p>Secretos IA es una marca de Drakarsia, S.L., una empresa de Reus (Tarragona) que trabaja con inteligencia artificial para negocios. En tu banco verás el cargo como «DRAKARSIA* SECRETOS IA».</p></details>
   </section>
 
   <div class="final">
-    <img class="portada" src="/img/portada.webp" width="560" height="792" alt="" loading="lazy">
-    <h2>Mañana por la mañana, <em>¿cuál de los dos serás?</em></h2>
-    <p class="sub navidad" style="margin-bottom:22px">El 8 de enero pasa a costar 49,99&nbsp;€. Quedan <b data-fin>…</b></p>
-    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Empezar por 9,99 €</a>
-    <p class="seguro" style="color:#ded5ee">Descarga inmediata. Un solo pago, IVA incluido.</p>
+    <h2>La puerta está abierta. <em>¿Entras?</em></h2>
+    <p class="sub navidad">El precio de 9,99&nbsp;€ se acaba en <b data-fin>…</b></p>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero saberlo hoy · 9,99&nbsp;€</a>
   </div>
-  <p class="letra">Es un método, no una promesa. No garantizamos ingresos: los resultados dependen de cada persona y de su trabajo.</p>
+  <p class="letra w">Marcos es el personaje de nuestro anuncio. Esto es un método, no una promesa: no garantizamos ingresos, los resultados dependen de cada persona y de su trabajo.</p>
 </main>
 
-<footer class="w">© 2026 Secretos IA (marca de Drakarsia, S.L.)<br><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" data-cookies>Cookies</a></footer>
+<footer class="w">© 2026 Secretos IA (marca de Drakarsia, S.L.) · Reus (Tarragona)<br><a href="mailto:hola@secretosia.com">hola@secretosia.com</a><br><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" data-cookies>Cookies</a></footer>
 
 <div class="barra" id="barra"><div class="in"><b>9,99&nbsp;€</b><a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a></div></div>
 <script src="/medicion.js"></script>
