@@ -86,6 +86,23 @@
   .barra .in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px; }
   .barra b { font-size:24px; font-weight:900; white-space:nowrap; } .barra .cta { flex:1; font-size:18px; padding:15px 10px; box-shadow:none; }
   footer { color:var(--gris); font-size:14px; text-align:center; padding:30px 0 20px; } footer a { color:#d9d0e8; }
+
+  /* Caja del correo antes del pago */
+  dialog.pago { border:0; padding:0; background:var(--papel); color:var(--tinta); width:min(440px,calc(100% - 28px)); margin:auto; border-radius:22px; box-shadow:0 30px 80px rgba(0,0,0,.65); }
+  dialog.pago::backdrop { background:rgba(8,2,20,.8); }
+  .pago .dentro { padding:22px 20px 20px; position:relative; }
+  .pago .cerrar { position:absolute; right:8px; top:8px; width:44px; height:44px; border:0; background:none; font-size:28px; line-height:1; color:#54476b; cursor:pointer; }
+  .pago .linea { display:flex; gap:14px; align-items:center; margin-bottom:16px; padding-right:36px; }
+  .pago .linea img { width:58px; height:auto; border-radius:4px; box-shadow:0 6px 14px rgba(0,0,0,.35); }
+  .pago .linea strong { display:block; font-size:17px; line-height:1.25; } .pago .linea span { font-weight:900; color:#b3261e; font-size:18px; }
+  .pago label.t { display:block; font-weight:800; font-size:17px; margin-bottom:7px; }
+  .pago input[type=email] { width:100%; font:inherit; font-size:18px; padding:15px 14px; border:2px solid #8b7ca6; border-radius:12px; background:#fff; color:var(--tinta); }
+  .pago input[type=email]:focus { outline:3px solid #b98200; outline-offset:1px; border-color:#b98200; }
+  .pago .ck { display:flex; gap:11px; align-items:flex-start; margin:14px 0 18px; font-size:15.5px; line-height:1.4; color:#43365a; cursor:pointer; }
+  .pago .ck input { width:22px; height:22px; flex:none; margin-top:1px; accent-color:#7c3aed; }
+  .pago button.cta { width:100%; border:0; font-family:inherit; cursor:pointer; }
+  .pago .sin { display:block; text-align:center; margin-top:22px; color:#54476b; font-size:15.5px; padding:8px; }
+  .pago .nota { font-size:13.5px; line-height:1.4; color:#5d5073; text-align:center; margin-top:4px; } .pago .nota a { color:#5d5073; }
   .letra { margin-bottom:18px; font-size:13.5px; line-height:1.45; color:var(--gris); text-align:center; }
   @media (max-height:700px) and (max-width:699px) { .hero .img { height:30vh; min-height:165px; } h1 { font-size:33px; } .sub { font-size:16px; margin:8px 0 12px; } .hero .cta { padding:16px 14px; } }
   @media (min-width:700px) { .tira { grid-auto-columns:1fr; overflow:visible; } .tira figcaption { font-size:17px; padding:60px 14px 14px; } .dos { grid-template-columns:1fr 1fr; } }
@@ -186,6 +203,18 @@
 <footer class="w">© 2026 Secretos IA (marca de Drakarsia, S.L.) · Reus (Tarragona)<br><a href="mailto:hola@secretosia.com">hola@secretosia.com</a><br><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" data-cookies>Cookies</a></footer>
 
 <div class="barra" id="barra"><div class="in"><b>9,99&nbsp;€</b><a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a></div></div>
+<dialog class="pago" id="pago" aria-labelledby="pago-t"><div class="dentro">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="linea"><img src="/img/portada.webp" width="560" height="792" loading="lazy" alt=""><div><strong id="pago-t">El Secreto de la IA para ser rentable</strong><span>9,99&nbsp;€</span></div></div>
+  <form method="post" action="https://app.drakarsia.com/api/pago?accion=guia">
+    <label class="t" for="pago-c">¿A qué correo te la mandamos?</label>
+    <input id="pago-c" type="email" name="correo" required maxlength="120" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com">
+    <label class="ck"><input type="checkbox" name="aviso" value="1"><span>Si no termino la compra, mandadme un correo para recordármelo. Solo uno.</span></label>
+    <button class="cta" type="submit">Ir al pago</button>
+    <a class="sin" data-directo href="https://app.drakarsia.com/api/pago?accion=guia">Seguir sin poner el correo aquí</a>
+    <p class="nota">🔒 Bizum o tarjeta. Tus datos los trata Drakarsia, S.L. para entregarte la guía. <a href="/privacidad.html">Privacidad</a></p>
+  </form>
+</div></dialog>
 <script src="/medicion.js"></script>
 <script>
 medir('ViewContent', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' });
@@ -201,7 +230,17 @@ if('IntersectionObserver' in window){var v={};var o=new IntersectionObserver(fun
 function paso(p){if(hechos[p])return;hechos[p]=1;var u='/api/pasos?p='+p+'&o='+encodeURIComponent(o);try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:'POST',keepalive:true})}catch(e){}}
 paso('visita');
 if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paso(e.target.id==='precio'?'precio':'indice')})},{threshold:.15});ob.observe(document.querySelector('.papel'));ob.observe(document.getElementById('precio'))}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(a)paso('pagar')})})();
+/* Al pulsar comprar se abre la caja del correo. Sin JavaScript, o si el navegador no la admite, el enlace va directo al pago */
+var caja=document.getElementById('pago');
+function alPago(){paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
+e.stopPropagation();
+if(a.hasAttribute('data-directo')||!caja.showModal){alPago();return}
+e.preventDefault();caja.showModal();paso('caja')},true);
+caja.addEventListener('click',function(e){if(e.target===caja||e.target.closest('.cerrar'))caja.close()});
+caja.querySelector('form').addEventListener('submit',function(){alPago()});
+if(/[?&]comprar=1/.test(location.search)&&caja.showModal){caja.showModal();paso('caja')}
+})();
 </script>
 </body>
 </html>
