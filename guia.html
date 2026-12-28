@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://secretosia.com/og.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
-<!-- La portada cambia según el anuncio del que viene la persona (utm_content): Dos vecinos o La rueda (por defecto) -->
+<!-- La portada cambia según el anuncio del que viene la persona (utm_content): Dos vecinos o El móvil (por defecto) -->
 <script>if(/utm_content=dos_vecinos/.test(location.search))document.documentElement.className='vecinos'</script>
 <style>
   @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
@@ -107,62 +107,49 @@
   @media (max-height:700px) and (max-width:699px) { .hero .img { height:30vh; min-height:165px; } h1 { font-size:33px; } .sub { font-size:16px; margin:8px 0 12px; } .hero .cta { padding:16px 14px; } }
   @media (min-width:700px) { .tira { grid-auto-columns:1fr; overflow:visible; } .tira figcaption { font-size:17px; padding:60px 14px 14px; } .dos:not(.una) { grid-template-columns:1fr 1fr; } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .barra, .cta { transition:none; } }
+  .pasos { list-style:none; counter-reset:p; margin-top:22px; } .pasos li { counter-increment:p; position:relative; padding:0 0 26px 66px; } .pasos li::before { content:counter(p); position:absolute; left:0; top:0; width:46px; height:46px; border-radius:50%; background:var(--oro); color:var(--tinta); font-weight:900; font-size:24px; display:grid; place-items:center; } .pasos li:not(:last-child)::after { content:''; position:absolute; left:22px; top:50px; bottom:4px; width:2px; background:rgba(255,192,46,.4); } .pasos strong { display:block; font-size:22px; line-height:1.2; padding-top:9px; } .pasos span { display:block; margin-top:6px; }
+  .todo { list-style:none; margin:20px 0 26px; } .todo li { border-top:1px solid rgba(27,16,48,.15); padding:14px 0 14px 34px; position:relative; font-size:19px; font-weight:800; line-height:1.3; } .todo li::before { content:'✓'; position:absolute; left:4px; color:#1a7f37; font-weight:900; }
+  .excusas { margin-top:20px; } .excusas div { border-radius:16px; background:var(--morado); padding:18px 20px; margin-bottom:12px; } .excusas s { display:block; color:#b7a9cf; font-size:18px; } .excusas strong { display:block; font-size:21px; line-height:1.28; margin-top:6px; }
 </style>
 </head>
 <body>
 <div class="oferta navidad">🎄 9,99 € hasta el 7 de enero, luego 49,99&nbsp;€<br>Quedan <b data-fin>…</b></div>
 
 <header class="hero">
-  <img class="img solo-marcos" src="/img/m-rompe.webp" width="800" height="896" alt="Marcos sale de un salto de una rueda de hámster gigante que se rompe en pedazos">
+  <img class="img solo-marcos" src="/img/movil.webp" width="900" height="750" alt="Un móvil de dibujos animados, con cara de listo, te señala con el dedo">
   <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
   <div class="texto">
-    <h1 class="solo-marcos">Sal de la rueda. <em>Esta misma noche.</em></h1>
+    <h1 class="solo-marcos">Tu móvil ya hace ganar dinero a otros. <em>Que lo gane para ti.</em></h1>
     <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
-    <p class="sub">La fórmula que casi nadie te ha contado: tu propio negocio con inteligencia artificial, montado desde casa en menos de un día y casi sin inversión.</p>
-    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero saberlo · 9,99&nbsp;€</a>
-    <p class="seguro">Un solo pago. Lo tienes al momento en tu móvil.</p>
+    <p class="sub">Tu propio negocio con inteligencia artificial. Lo montas en un solo día, desde casa y casi sin inversión. Y cada cliente te paga todos los meses.</p>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
+    <p class="seguro">Bizum o tarjeta. Lo tienes al momento.</p>
   </div>
 </header>
 
 <main>
-  <section class="solo-marcos">
-    <div class="w"><h2>Lo que le pasó <em>a Marcos</em></h2></div>
-    <div class="tira" tabindex="0" aria-label="La historia de Marcos en tres escenas">
-      <figure><img src="/img/m-rueda.webp" width="640" height="1147" loading="lazy" alt="Marcos corre dentro de una rueda de hámster en la oficina mientras su jefe descansa"><figcaption>Diez años corriendo en una rueda que no es suya.</figcaption></figure>
-      <figure><img src="/img/m-noche.webp" width="640" height="1147" loading="lazy" alt="De noche, en su cocina, del móvil de Marcos sale una luz dorada"><figcaption>Una noche descubre un secreto que nadie le había contado.</figcaption></figure>
-      <figure><img src="/img/m-libre.webp" width="640" height="1147" loading="lazy" alt="Marcos, al amanecer, con su portátil en la terraza"><figcaption>Sigue madrugando. Pero ahora, el negocio es suyo.</figcaption></figure>
-    </div>
-  </section>
-  <section class="solo-vecinos w">
-    <h2>Dos vecinos. <em>El mismo móvil.</em></h2>
-    <p>Él pasa dos horas mirando vídeos de gente que usa la IA. Mañana hará lo mismo. Ella acaba de abrir el secreto. Mañana tendrá el primer paso hecho.</p>
-    <p>La inteligencia artificial es la misma para los dos. Lo que cambia es que ella sabe qué montar con ella y por dónde se empieza.</p>
-  </section>
-
   <section class="w">
-    <h2>¿Y qué se monta, <em>exactamente?</em></h2>
-    <p class="claro">Un pequeño negocio con inteligencia artificial que montas en un solo día y puedes vender por internet, en cualquier parte del mundo. Lo llevas tú, desde casa, y cobras una cuota cada mes por cada cliente que consigas. Un ingreso extra tuyo, sin dejar tu trabajo.</p>
-    <p style="margin-top:18px">Nada de criptomonedas, de apuestas ni de convencer a tus amigos para que entren. Un negocio de verdad, para clientes de verdad. ¿Cuál es? Ese es el secreto: lo sabes nada más abrirla.</p>
+    <h2>Lo montas. Lo vendes. <em>Cobras cada mes.</em></h2>
+    <ol class="pasos">
+      <li><strong>Lo montas en un día</strong><span>Botón a botón. Copias, pegas y listo.</span></li>
+      <li><strong>Consigues un cliente</strong><span>Sabes dónde está y qué decirle, palabra por palabra.</span></li>
+      <li><strong>Te paga todos los meses</strong><span>Consigues otro, y ya son dos. Hasta donde tú quieras llegar.</span></li>
+    </ol>
   </section>
 
   <div class="papel"><div class="w">
-    <h2>Esto es lo que hay dentro. <em>Casi todo.</em></h2>
-    <p>Paso a paso, de cero a tu primer cliente. Lo mejor lo hemos tapado: lo descubres al abrirlo.</p>
-    <ul class="indice"><li><span class="n">01</span><div><strong>Por qué todos necesitan <i class="tapa" style="--n:5"></i> ahora mismo</strong><span>El problema que tienen todos, y la cuenta que se hace en una servilleta.</span></div></li><li><span class="n">02</span><div><strong>Lo que vas a ofrecer: <i class="tapa" style="--n:9"></i></strong><span>La frase exacta con la que lo entiende cualquier dueño.</span></div></li><li><span class="n">03</span><div><strong>Las 3 herramientas: <i class="tapa" style="--n:4"></i> <i class="tapa" style="--n:3"></i> <i class="tapa" style="--n:4"></i></strong><span>Para qué sirve cada una y lo que cuestan.</span></div></li><li><span class="n">04</span><div><strong>El montaje, clic a clic</strong><span>Cuatro partes, A, B, C y D. Qué botón tocas y qué texto pegas.</span></div></li><li><span class="n">05</span><div><strong>Las instrucciones que lo hacen profesional</strong><span>Ya escritas. Copias, pegas y cambias el nombre.</span></div></li><li><span class="n">10</span><div><strong>Tus primeros clientes</strong><span>Dónde están, qué les escribes y qué contestas a cada «no».</span></div></li><li><span class="n">11</span><div><strong>Qué cobrar: <i class="tapa" style="--n:3"></i> de alta y <i class="tapa" style="--n:3"></i> al mes</strong><span>Precios orientativos y lo legal básico.</span></div></li><li><span class="n">12</span><div><strong>Tu plan de 30 días</strong><span>Qué haces cada semana para no quedarte a medias.</span></div></li><li><span class="n">14</span><div><strong>El texto de tu copiloto</strong><span>Lo pegas en ChatGPT, Claude o Gemini y te va guiando.</span></div></li></ul>
-    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Destaparlo por 9,99&nbsp;€</a>
-    <p class="seguro" style="color:#5d5073">Paso a paso. Aunque empieces de cero.</p>
+    <h2>Te lo damos <em>todo masticado.</em></h2>
+    <ul class="todo"><li>Qué negocio montar <i class="tapa" style="--n:8"></i></li><li>Cómo montarlo, clic a clic</li><li>Cuánto cobrar</li><li>Dónde están tus primeros clientes</li><li>Los mensajes para vender, ya escritos</li><li>Qué contestar cuando te digan que no</li><li>Una IA que te guía si te atascas</li></ul>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
   </div></div>
 
   <section class="w">
-    <img class="foto" src="/img/m-guia.webp" width="640" height="1147" loading="lazy" style="aspect-ratio:1/1;object-fit:cover;object-position:50% 48%" alt="Un pequeño robot le señala a Marcos el siguiente escalón de luz">
-    <h2>Si te atascas, <em>tu propia IA te guía</em></h2>
-    <p>La guía trae un texto para pegar en ChatGPT, Claude o Gemini. Desde ese momento, tu IA sabe lo que estás montando y te va diciendo el paso siguiente. Le mandas una captura de lo que ves y te contesta dónde tocar.</p>
-  </section>
-
-  <section class="w">
-    <h2>Es para ti <em>si…</em></h2>
-    <div class="dos una">
-      <div class="si"><ul><li>Quieres algo tuyo, además de tu trabajo o en lugar de él.</li><li>Sabes mandar un WhatsApp y copiar y pegar.</li><li>Tienes un ordenador, una cuenta de Google y un rato libre.</li><li>Te animas a escribir a tus primeros clientes. Los mensajes te los damos hechos.</li></ul></div>
+    <h2>Se te acabaron <em>las excusas</em></h2>
+    <div class="excusas">
+      <div><s>«No sé de tecnología»</s><strong>Si sabes mandar un WhatsApp, sabes hacer esto.</strong></div>
+      <div><s>«No tengo tiempo»</s><strong>Mira cuántas horas usaste ayer el móvil. Tiempo tienes.</strong></div>
+      <div><s>«No tengo dinero»</s><strong>Cuesta 9,99&nbsp;€. Menos que una cena.</strong></div>
+      <div><s>«Ya lo haré»</s><strong>El 8 de enero cuesta 49,99&nbsp;€. Tú verás.</strong></div>
     </div>
   </section>
 
@@ -171,49 +158,34 @@
     <div class="num">9,99&nbsp;€</div>
     <p class="luego navidad">El 8 de enero sube a 49,99&nbsp;€</p>
     <ul>
-      <li>La fórmula completa, paso a paso y clic a clic</li>
-      <li>Las instrucciones y los mensajes, listos para copiar</li>
-      <li>Qué contestar cuando te digan que no</li>
-      <li>El texto que convierte tu IA en tu copiloto</li>
-      <li>Tu plan de 30 días y la lista del día del montaje</li>
+      <li>Tu negocio, paso a paso</li>
+      <li>Los mensajes, listos para copiar</li>
+      <li>Tu plan de 30 días</li>
+      <li>La IA que te guía</li>
     </ul>
-    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a>
-    <p class="seguro">🔒 Paga con Bizum o tarjeta. Un solo pago, IVA incluido.<br>Lo tienes al momento, y también en tu correo.</p>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero ahora</a>
+    <p class="seguro">🔒 Bizum o tarjeta. Un solo pago, IVA incluido.<br>Lo tienes al momento, y también en tu correo.</p>
   </div></div>
 
   <section class="w">
     <h2>Antes de que <em>lo preguntes</em></h2>
-    <details><summary>¿Cómo la recibo?</summary><p>Al momento. En cuanto pagas lo abres en tu móvil u ordenador, y también te llega por correo para que lo tengas siempre a mano.</p></details>
-    <details><summary>¿Y si no sé nada de tecnología?</summary><p>Está hecha para eso. Cada paso dice dónde pulsar y qué texto pegar, y tienes un copiloto de IA para preguntarle si te atascas.</p></details>
-    <details><summary>¿Tengo que pagar algo más?</summary><p>Es un solo pago. Para poner en marcha el negocio hacen falta unas herramientas que cuestan unos pocos euros al mes al empezar. Antes de gastar nada sabrás cuáles son y cuánto cuestan.</p></details>
-    <details><summary>¿Cuánto voy a ganar?</summary><p>Depende de los clientes que consigas y del trabajo que le pongas. Dentro tienes qué cobrar, dónde encontrar a tus primeros clientes y qué decirles. Una cifra no te la podemos asegurar.</p></details>
-    <details><summary>¿Y si tengo un problema con la descarga?</summary><p>Escríbenos a hola@secretosia.com y lo solucionamos.</p></details>
-    <details><summary>¿Quién está detrás?</summary><p>Secretos IA es una marca de Drakarsia, S.L., una empresa de Reus (Tarragona) que trabaja con inteligencia artificial para negocios. En tu banco verás el cargo como «DRAKARSIA* SECRETOS IA».</p></details>
+    <details><summary>¿Qué negocio es?</summary><p>Ese es el secreto, y se sabe nada más abrirlo. Lo que no es: ni criptomonedas, ni apuestas, ni convencer a tus amigos para que entren. Es un negocio de verdad, con clientes de verdad, que vendes por internet a cualquier parte del mundo.</p></details>
+    <details><summary>¿Cómo lo recibo?</summary><p>Es una guía digital. Pagas, la abres al momento en tu móvil u ordenador y también te llega al correo.</p></details>
+    <details><summary>¿Qué necesito?</summary><p>Un ordenador, una cuenta de Google y ganas. Las herramientas del negocio cuestan unos pocos euros al mes al empezar, y dentro te decimos cuáles son antes de que gastes nada.</p></details>
+    <details><summary>¿Cuánto voy a ganar?</summary><p>Lo decides tú: depende de los clientes que consigas. No te vamos a vender una cifra mágica. Dentro tienes cuánto cobrar a cada uno y cómo ir a por ellos.</p></details>
+    <details><summary>¿Quién está detrás?</summary><p>Drakarsia, S.L., una empresa de inteligencia artificial de Reus (Tarragona). En tu banco verás el cargo como «DRAKARSIA* SECRETOS IA». Si necesitas algo, escríbenos a hola@secretosia.com.</p></details>
   </section>
 
   <div class="final">
-    <h2>La puerta está abierta. <em>¿Entras?</em></h2>
+    <h2>Otra noche mirando la vida de los demás. <em>O la primera de la tuya.</em></h2>
     <p class="sub navidad">El precio de 9,99&nbsp;€ se acaba en <b data-fin>…</b></p>
-    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero saberlo hoy · 9,99&nbsp;€</a>
+    <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero hoy · 9,99&nbsp;€</a>
   </div>
-  <p class="letra w">Marcos es el personaje de nuestro anuncio. Esto es un método, no una promesa: no garantizamos ingresos, los resultados dependen de cada persona y de su trabajo. Es una guía digital (documento PDF) de descarga inmediata: al comprarla aceptas recibirla al momento y, por eso, no se aplica el derecho de desistimiento.</p>
 </main>
 
 <footer class="w">© 2026 Secretos IA (marca de Drakarsia, S.L.) · Reus (Tarragona)<br><a href="mailto:hola@secretosia.com">hola@secretosia.com</a><br><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" data-cookies>Cookies</a></footer>
 
-<div class="barra" id="barra"><div class="in"><b>9,99&nbsp;€</b><a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">La quiero ahora</a></div></div>
-<dialog class="pago" id="pago" aria-labelledby="pago-t"><div class="dentro">
-  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
-  <div class="linea"><img src="/img/portada.webp" width="560" height="792" loading="lazy" alt=""><div><strong id="pago-t">El Secreto de la IA para ser rentable</strong><span>9,99&nbsp;€</span></div></div>
-  <form method="post" action="https://app.drakarsia.com/api/pago?accion=guia">
-    <label class="t" for="pago-c">¿A qué correo te lo mandamos?</label>
-    <input id="pago-c" type="email" name="correo" required maxlength="120" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com">
-    <label class="ck"><input type="checkbox" name="aviso" value="1"><span>Si no termino la compra, mandadme un correo para recordármelo. Solo uno.</span></label>
-    <button class="cta" type="submit">Ir al pago</button>
-    <a class="sin" data-directo href="https://app.drakarsia.com/api/pago?accion=guia">Seguir sin poner el correo aquí</a>
-    <p class="nota">🔒 Bizum o tarjeta. Tus datos los trata Drakarsia, S.L. para entregarte tu compra. <a href="/privacidad.html">Privacidad</a></p>
-  </form>
-</div></dialog>
+<div class="barra" id="barra"><div class="in"><b>9,99&nbsp;€</b><a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero ahora</a></div></div>
 <script src="/medicion.js"></script>
 <script>
 medir('ViewContent', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' });
@@ -229,16 +201,9 @@ if('IntersectionObserver' in window){var v={};var o=new IntersectionObserver(fun
 function paso(p){if(hechos[p])return;hechos[p]=1;var u='/api/pasos?p='+p+'&o='+encodeURIComponent(o);try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:'POST',keepalive:true})}catch(e){}}
 paso('visita');
 if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paso(e.target.id==='precio'?'precio':'indice')})},{threshold:.15});ob.observe(document.querySelector('.papel'));ob.observe(document.getElementById('precio'))}
-/* Al pulsar comprar se abre la caja del correo. Sin JavaScript, o si el navegador no la admite, el enlace va directo al pago */
-var caja=document.getElementById('pago');
-function alPago(){paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})}
+/* Comprar lleva directo al pago */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
-e.stopPropagation();
-if(a.hasAttribute('data-directo')||!caja.showModal){alPago();return}
-e.preventDefault();caja.showModal();paso('caja')},true);
-caja.addEventListener('click',function(e){if(e.target===caja||e.target.closest('.cerrar'))caja.close()});
-caja.querySelector('form').addEventListener('submit',function(){alPago()});
-if(/[?&]comprar=1/.test(location.search)&&caja.showModal){caja.showModal();paso('caja')}
+e.stopPropagation();paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})},true);
 })();
 </script>
 </body>

@@ -2,7 +2,7 @@
 // Solo suma números en la memoria (Upstash). No guarda IP, navegador, cookies ni nada de la persona, ni escribe en su móvil.
 // Los totales se leen en app.drakarsia.com/api/pago?accion=embudo (con clave).
 const PASOS = ['visita', 'indice', 'precio', 'caja', 'pagar'];
-const ORIGENES = ['la_rueda', 'dos_vecinos', 'recordatorio'];
+const ORIGENES = ['la_rueda', 'dos_vecinos', 'el_movil', 'recordatorio'];
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
