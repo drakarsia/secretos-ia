@@ -60,11 +60,13 @@
   <a class="comprar" id="descargar" href="#">Abrir mi guía</a>
   <p class="seguro" id="nota">Si el botón no funciona, espera un minuto y vuelve a intentarlo, o escríbenos a hola@secretosia.com.</p>
 </div>
+<a id="cruce" href="/estudio?utm_content=gracias" style="display:none;gap:18px;align-items:center;background:#7c3aed;border:3px solid #ffc02e;border-radius:20px;padding:18px;margin:0 0 26px;color:#fff;text-decoration:none"><img src="/img/estudio/carpeta2.webp" alt="" width="110" height="90" style="flex:none"><span><b style="display:block;font-size:21px;line-height:1.15">¿Y quién te hace los vídeos?</b><span style="display:block;margin:6px 0">Tu IA. Con esta carpeta escribe, dibuja, pone la voz y monta.</span><b style="color:#ffc02e">Ver el Estudio de Vídeos con IA →</b></span></a>
 <p class="sub" style="font-size:16px">Mientras, tienes los <a href="/regalo" style="color:var(--oro)">13 secretos gratis</a> para empezar ya. Y síguenos en Instagram y YouTube como <b>@secretosia.oficial</b>: cada día un secreto nuevo.</p>
 <script src="/medicion.js"></script>
 <script>
   var s = new URLSearchParams(location.search).get('s');
   var b = document.getElementById('descargar'), est = /[?&]p=estudio/.test(location.search);
+  if (s && !est) document.getElementById('cruce').style.display = 'flex';
   if (est) { document.title = '¡Gracias! Tu estudio · Secretos IA'; document.querySelector('.sub').textContent = 'Tu Estudio de Vídeos con IA está listo. También te lo hemos mandado por correo (revisa la carpeta de spam si no lo ves).'; document.querySelector('h1 span').textContent = 'Ya tienes tu estudio'; document.querySelector('h1').lastChild.textContent = ' 🎬'; b.textContent = 'Descargar mi estudio'; document.getElementById('pe').style.display = 'block'; }
   if (s) b.href = 'https://app.drakarsia.com/api/pago?accion=descarga&s=' + encodeURIComponent(s);
   if (s) fetch('https://app.drakarsia.com/api/pago?accion=estado&s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (d) {
