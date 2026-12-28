@@ -6,12 +6,12 @@
 
 import crypto from 'node:crypto';
 
-const LISTA = 'secretosia:lista';      // conjunto de correos
-const DATOS = 'secretosia:altas';      // hash correo -> JSON con fecha y origen
-const BAJAS = 'secretosia:bajas';      // conjunto de correos que se han dado de baja
-const WEB = 'https://secretosia.com';
+export const LISTA = 'secretosia:lista';      // conjunto de correos
+export const DATOS = 'secretosia:altas';      // hash correo -> JSON con fecha y origen
+export const BAJAS = 'secretosia:bajas';      // conjunto de correos que se han dado de baja
+export const WEB = 'https://secretosia.com';
 
-async function kv(comando) {
+export async function kv(comando) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('Falta la memoria (KV_REST_API_URL y KV_REST_API_TOKEN)');
@@ -21,11 +21,11 @@ async function kv(comando) {
   return j.result;
 }
 
-function firma(email) {
+export function firma(email) {
   return crypto.createHmac('sha256', String(process.env.ADMIN_CLAVE || 'secretosia')).update(email).digest('hex').slice(0, 24);
 }
 
-async function enviar(datos) {
+export async function enviar(datos) {
   if (!process.env.RESEND_API_KEY) return;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',

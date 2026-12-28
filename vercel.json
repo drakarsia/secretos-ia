@@ -1,4 +1,15 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/rentable", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/rentable",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/correos",
+      "schedule": "25 * * * *"
+    }
+  ]
 }
