@@ -30,6 +30,8 @@
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-cookies]'); if (c) { e.preventDefault(); aviso(); }
     var a = e.target.closest && e.target.closest('a[href*="accion=guia"]');
+    var e2 = e.target.closest && e.target.closest('a[href*="accion=estudio"]');
+    if (e2) window.medir('InitiateCheckout', { value: 19.99, currency: 'EUR', content_name: 'Estudio de Vídeos con IA', content_ids: ['estudio'], content_type: 'product', num_items: 1 });
     if (a) window.medir('InitiateCheckout', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product', num_items: 1 });
   });
   function iniciar() { var v = leer(); if (v === 'si') cargar(); else if (v !== 'no') aviso(); }

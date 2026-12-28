@@ -1,8 +1,8 @@
 // Contador anónimo del recorrido de la página de venta: cuántas visitas llegan a cada punto y desde qué anuncio.
 // Solo suma números en la memoria (Upstash). No guarda IP, navegador, cookies ni nada de la persona, ni escribe en su móvil.
 // Los totales se leen en app.drakarsia.com/api/pago?accion=embudo (con clave).
-const PASOS = ['visita', 'indice', 'precio', 'caja', 'pagar', 'vuelve', 'fio', 'que', 'fallo', 'luego', 'gratis'];
-const ORIGENES = ['la_rueda', 'dos_vecinos', 'el_movil', 'sin_misterios', 'recordatorio', 'carrusel', 'regalo', 'correo'];
+const PASOS = ['visita', 'indice', 'precio', 'caja', 'pagar', 'vuelve', 'fio', 'que', 'fallo', 'luego', 'gratis', 'video', 'descargar'];
+const ORIGENES = ['estudio_anuncio', 'gracias', 'la_rueda', 'dos_vecinos', 'el_movil', 'sin_misterios', 'recordatorio', 'carrusel', 'regalo', 'correo'];
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   try {
-    await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(['HINCRBY', 'guia:pasos:' + dia, origen + ':' + paso, 1]) });
+    await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(['HINCRBY', (req.query.m === 'estudio' ? 'estudio' : 'guia') + ':pasos:' + dia, origen + ':' + paso, 1]) });
   } catch (e) { console.error('pasos', e.message); }
   return res.status(204).end();
 }
