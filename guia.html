@@ -197,6 +197,14 @@
 <footer class="w">© 2026 Secretos IA (marca de Drakarsia, S.L.) · Reus (Tarragona)<br><a href="mailto:hola@secretosia.com">hola@secretosia.com</a><br><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="#" data-cookies>Cookies</a></footer>
 
 <div class="barra" id="barra"><div class="in"><b>9,99&nbsp;€</b><a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero ahora</a></div></div>
+<dialog class="pago" id="vuelve" aria-labelledby="vt"><div class="dentro">
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+  <label class="t" id="vt" style="padding-right:40px;font-size:21px">¿Qué te ha frenado?</label>
+  <p id="vr" style="font-size:16.5px;line-height:1.45;color:#43365a;margin-bottom:14px">Dínoslo con un toque y te contestamos aquí mismo.</p>
+  <div id="vo" style="display:grid;gap:9px"><button type="button" data-v="fio">No me fío del todo</button><button type="button" data-v="que">Quiero saber más antes</button><button type="button" data-v="fallo">No me ha dejado pagar</button><button type="button" data-v="luego">Ahora no puedo</button></div>
+  <a class="cta" id="vc" hidden href="https://app.drakarsia.com/api/pago?accion=guia">Volver al pago · 9,99&nbsp;€</a>
+</div></dialog>
+<style>#vo button{font:inherit;font-size:17px;font-weight:800;text-align:left;padding:15px 16px;border:2px solid #8b7ca6;border-radius:12px;background:#fff;color:var(--tinta);cursor:pointer}#vo button:focus-visible{outline:3px solid #b98200}#vuelve [hidden]{display:none!important}</style>
 <script src="/medicion.js"></script>
 <script>
 medir('ViewContent', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' });
@@ -214,7 +222,12 @@ paso('visita');
 if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paso(e.target.id==='precio'?'precio':'indice')})},{threshold:.15});ob.observe(document.querySelector('.papel'));ob.observe(document.getElementById('precio'))}
 /* Comprar lleva directo al pago */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
-e.stopPropagation();paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})},true);
+e.stopPropagation();try{sessionStorage.setItem('pagando',Date.now())}catch(x){}paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})},true);
+/* Si vuelve del pago sin comprar: una pregunta, una vez, con respuesta al momento (solo se suma cuántos eligen cada motivo) */
+var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Se queda a 9,99 € hasta el 7 de enero a medianoche. Guárdate esta página y vuelve cuando quieras.'};
+function volver(){var t=0;try{t=+sessionStorage.getItem('pagando')||0}catch(x){}if(!t&&!/[?&]volver=1/.test(location.search))return;try{sessionStorage.removeItem('pagando');if(sessionStorage.getItem('visto'))return;sessionStorage.setItem('visto',1)}catch(x){}if(!dl||!dl.showModal||dl.open||Date.now()>new Date('2027-01-07T23:59:59+01:00'))return;paso('vuelve');dl.showModal()}
+window.addEventListener('pageshow',volver);
+dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.cerrar'))return dl.close();var b=e.target.closest('[data-v]');if(!b)return;paso(b.dataset.v);document.getElementById('vt').textContent=b.textContent;document.getElementById('vr').textContent=T[b.dataset.v];document.getElementById('vo').hidden=true;document.getElementById('vc').hidden=false});
 })();
 (function(){var a=document.getElementById('aud'),b=document.getElementById('play'),i=document.getElementById('ico');if(!a)return;b.addEventListener('click',function(){a.paused?a.play():a.pause()});a.onplay=function(){i.textContent='❚❚'};a.onpause=a.onended=function(){i.textContent='▶'}})();
 </script>
