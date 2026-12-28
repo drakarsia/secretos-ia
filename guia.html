@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Secreto de la IA para ser rentable · 9,99 € hasta el 7 de enero</title>
+<title>El Secreto de la IA para ser rentable · 9,99 € por tiempo limitado</title>
 <meta name="description" content="La fórmula para montar tu propio negocio con inteligencia artificial, desde casa, en menos de un día y casi sin inversión.">
 <meta property="og:title" content="El Secreto de la IA para ser rentable">
 <meta property="og:description" content="La fórmula para montar tu propio negocio con inteligencia artificial, desde casa, en menos de un día y casi sin inversión.">
@@ -114,7 +114,7 @@
 </style>
 </head>
 <body>
-<div class="oferta navidad">🎄 9,99 € hasta el 7 de enero, luego 49,99&nbsp;€<br>Quedan <b data-fin>…</b></div>
+<div class="oferta">9,99&nbsp;€ por tiempo limitado<br>Después, 49,99&nbsp;€</div>
 
 <header class="hero">
   <img class="img solo-marcos" src="/img/movil.webp" width="900" height="750" alt="Un móvil de dibujos animados, con cara de listo, te señala con el dedo">
@@ -160,14 +160,14 @@
       <div><s>«No sé de tecnología»</s><strong>Si sabes mandar un WhatsApp, sabes hacer esto.</strong></div>
       <div><s>«No tengo tiempo»</s><strong>Mira cuántas horas usaste ayer el móvil. Tiempo tienes.</strong></div>
       <div><s>«No tengo dinero»</s><strong>Cuesta 9,99&nbsp;€. Menos que una cena.</strong></div>
-      <div><s>«Ya lo haré»</s><strong>El 8 de enero cuesta 49,99&nbsp;€. Tú verás.</strong></div>
+      <div><s>«Ya lo haré»</s><strong>Después costará 49,99&nbsp;€. Tú verás.</strong></div>
     </div>
   </section>
 
   <div class="w"><div class="caja" id="precio">
     <img class="portada" src="/img/portada.webp" width="560" height="792" loading="lazy" alt="Portada de la guía «El Secreto de la IA para ser rentable»">
     <div class="num">9,99&nbsp;€</div>
-    <p class="luego navidad">El 8 de enero sube a 49,99&nbsp;€</p>
+    <p class="luego">Por tiempo limitado. Después, 49,99&nbsp;€</p>
     <ul>
       <li>Tu negocio, paso a paso</li>
       <li>Los mensajes, listos para copiar</li>
@@ -189,7 +189,7 @@
 
   <div class="final">
     <h2>Otra noche mirando la vida de los demás. <em>O la primera de la tuya.</em></h2>
-    <p class="sub navidad">El precio de 9,99&nbsp;€ se acaba en <b data-fin>…</b></p>
+    <p class="sub">9,99&nbsp;€ por tiempo limitado. Después, 49,99&nbsp;€.</p>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero hoy · 9,99&nbsp;€</a>
   </div>
 </main>
@@ -208,12 +208,7 @@
 <script src="/medicion.js"></script>
 <script>
 medir('ViewContent', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' });
-(function(){var fin=new Date('2027-01-07T23:59:59+01:00').getTime();
-function poner(){var r=fin-Date.now();if(r<=0){document.querySelectorAll('.navidad').forEach(function(e){e.style.display='none'});return}
-var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3),z=function(n){return String(n).padStart(2,'0')};
-document.querySelectorAll('[data-fin]').forEach(function(e){e.textContent=d+' días '+z(h)+':'+z(m)+':'+z(s)})}
-poner();setInterval(poner,1000);
-var b=document.getElementById('barra'),c=document.querySelector('.hero .cta'),f=document.querySelector('.final');
+(function(){var b=document.getElementById('barra'),c=document.querySelector('.hero .cta'),f=document.querySelector('.final');
 if('IntersectionObserver' in window){var v={};var o=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.className]=e.isIntersecting});b.classList.toggle('ver',!v[c.className]&&!v[f.className])});o.observe(c);o.observe(f)}})();
 /* Contador anónimo de pasos (sin cookies ni datos personales): api/pasos.js */
 (function(){var o=(location.search.match(/utm_content=(\w+)/)||[])[1]||'',hechos={};
@@ -224,8 +219,8 @@ if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
 e.stopPropagation();try{sessionStorage.setItem('pagando',Date.now())}catch(x){}paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})},true);
 /* Si vuelve del pago sin comprar: una pregunta, una vez, con respuesta al momento (solo se suma cuántos eligen cada motivo) */
-var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Se queda a 9,99 € hasta el 7 de enero a medianoche. Guárdate esta página y vuelve cuando quieras.'};
-function volver(){var t=0;try{t=+sessionStorage.getItem('pagando')||0}catch(x){}if(!t&&!/[?&]volver=1/.test(location.search))return;try{sessionStorage.removeItem('pagando');if(sessionStorage.getItem('visto'))return;sessionStorage.setItem('visto',1)}catch(x){}if(!dl||!dl.showModal||dl.open||Date.now()>new Date('2027-01-07T23:59:59+01:00'))return;paso('vuelve');dl.showModal()}
+var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Ahora cuesta 9,99 €, por tiempo limitado; después, 49,99 €. Guárdate esta página.'};
+function volver(){var t=0;try{t=+sessionStorage.getItem('pagando')||0}catch(x){}if(!t&&!/[?&]volver=1/.test(location.search))return;try{sessionStorage.removeItem('pagando');if(sessionStorage.getItem('visto'))return;sessionStorage.setItem('visto',1)}catch(x){}if(!dl||!dl.showModal||dl.open)return;paso('vuelve');dl.showModal()}
 window.addEventListener('pageshow',volver);
 dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.cerrar'))return dl.close();var b=e.target.closest('[data-v]');if(!b)return;paso(b.dataset.v);document.getElementById('vt').textContent=b.textContent;document.getElementById('vr').textContent=T[b.dataset.v];document.getElementById('vo').hidden=true;document.getElementById('vc').hidden=false});
 })();
