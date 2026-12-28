@@ -132,6 +132,13 @@
 </header>
 
 <main>
+  <section class="solo-claro w" id="oyela" style="padding:26px 20px 6px;text-align:center">
+    <h2 style="margin-bottom:10px">Dale al play. <em>Esto es lo que vas a montar.</em></h2>
+    <button type="button" id="play" aria-label="Escuchar la llamada" style="display:flex;align-items:center;gap:16px;width:100%;border:0;border-radius:18px;padding:18px 20px;background:#2b1a52;color:#fff;font:inherit;text-align:left;cursor:pointer"><span id="ico" style="flex:none;width:58px;height:58px;border-radius:50%;background:var(--oro);color:#150a2b;display:grid;place-items:center;font-size:24px">▶</span><span><b style="display:block;font-size:19px">Un hombre llama con dolor de muelas</b><span id="tie" style="opacity:.8;font-size:15px">Le contesta la IA · 34 segundos</span></span></button>
+    <p style="font-size:14px;opacity:.7;margin:10px 0 0">Llamada de verdad a la recepcionista de nuestra clínica de demostración.</p>
+    <audio id="aud" src="/img/llamada.mp3" preload="none"></audio>
+  </section>
+
   <section class="w">
     <h2>Lo montas. Lo vendes. <em>Cobras cada mes.</em></h2>
     <ol class="pasos">
@@ -209,6 +216,7 @@ if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
 e.stopPropagation();paso('pagar');medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})},true);
 })();
+(function(){var a=document.getElementById('aud'),b=document.getElementById('play'),i=document.getElementById('ico');if(!a)return;b.addEventListener('click',function(){a.paused?a.play():a.pause()});a.onplay=function(){i.textContent='❚❚'};a.onpause=a.onended=function(){i.textContent='▶'}})();
 </script>
 </body>
 </html>
