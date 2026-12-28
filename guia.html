@@ -11,7 +11,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <!-- La portada cambia según el anuncio del que viene la persona (utm_content): Dos vecinos o El móvil (por defecto) -->
-<script>if(/utm_content=dos_vecinos/.test(location.search))document.documentElement.className='vecinos'</script>
+<script>if(/utm_content=dos_vecinos/.test(location.search))document.documentElement.className='vecinos';if(/utm_content=sin_misterios/.test(location.search))document.documentElement.className='sinmis'</script>
+<style>html:not(.sinmis) .solo-claro{display:none!important}.sinmis .solo-claro{display:block}.sinmis .solo-marcos,.sinmis .solo-vecinos,.sinmis .no-claro{display:none!important}.sinmis b.solo-claro,.sinmis li.solo-claro{display:revert}</style>
 <style>
   @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
   :root { --oro:#ffc02e; --noche:#0e0620; --morado:#1d0d3a; --linea:rgba(255,255,255,.14); --texto:#f3eefb; --gris:#beb3d4; --papel:#fff8e7; --tinta:#1b1030; }
@@ -117,11 +118,14 @@
 
 <header class="hero">
   <img class="img solo-marcos" src="/img/movil.webp" width="900" height="750" alt="Un móvil de dibujos animados, con cara de listo, te señala con el dedo">
+  <img class="img solo-claro" src="/img/recepcionista.webp" width="900" height="750" loading="lazy" alt="Una recepcionista robot con auriculares da una cita mientras una peluquera y un mecánico lo celebran">
   <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
   <div class="texto">
     <h1 class="solo-marcos">Tu móvil ya hace ganar dinero a otros. <em>Que lo gane para ti.</em></h1>
+    <h1 class="solo-claro">Monta recepcionistas con IA. <em>Y cobra cada mes.</em></h1>
     <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
-    <p class="sub">Tu propio negocio con inteligencia artificial. Lo montas en un solo día, desde casa y casi sin inversión. Y cada cliente te paga todos los meses.</p>
+    <p class="sub solo-claro">Peluquerías, talleres y clínicas pierden clientes porque no pueden coger el teléfono. Tú les pones una IA que contesta, habla como una persona y da la cita. Lo montas en un solo día, desde casa.</p>
+    <p class="sub no-claro">Tu propio negocio con inteligencia artificial. Lo montas en un solo día, desde casa y casi sin inversión. Y cada cliente te paga todos los meses.</p>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
     <p class="seguro">Bizum o tarjeta. Lo tienes al momento.</p>
   </div>
@@ -139,7 +143,7 @@
 
   <div class="papel"><div class="w">
     <h2>Te lo damos <em>todo masticado.</em></h2>
-    <ul class="todo"><li>Qué negocio montar <i class="tapa" style="--n:8"></i></li><li>Cómo montarlo, clic a clic</li><li>Cuánto cobrar</li><li>Dónde están tus primeros clientes</li><li>Los mensajes para vender, ya escritos</li><li>Qué contestar cuando te digan que no</li><li>Una IA que te guía si te atascas</li></ul>
+    <ul class="todo"><li class="solo-claro">La recepcionista con IA, lista para vender</li><li class="no-claro">Qué negocio montar <i class="tapa" style="--n:8"></i></li><li>Cómo montarlo, clic a clic</li><li>Cuánto cobrar</li><li>Dónde están tus primeros clientes</li><li>Los mensajes para vender, ya escritos</li><li>Qué contestar cuando te digan que no</li><li>Una IA que te guía si te atascas</li></ul>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
   </div></div>
 
@@ -169,7 +173,7 @@
 
   <section class="w">
     <h2>Antes de que <em>lo preguntes</em></h2>
-    <details><summary>¿Qué negocio es?</summary><p>Ese es el secreto, y se sabe nada más abrirlo. Lo que no es: ni criptomonedas, ni apuestas, ni convencer a tus amigos para que entren. Es un negocio de verdad, con clientes de verdad, que vendes por internet a cualquier parte del mundo.</p></details>
+    <details class="no-claro"><summary>¿Qué negocio es?</summary><p>Ese es el secreto, y se sabe nada más abrirlo. Lo que no es: ni criptomonedas, ni apuestas, ni convencer a tus amigos para que entren. Es un negocio de verdad, con clientes de verdad, que vendes por internet a cualquier parte del mundo.</p></details><details class="solo-claro"><summary>¿Qué vendo exactamente?</summary><p>Una recepcionista con inteligencia artificial que coge el teléfono cuando el negocio no puede, resuelve dudas y apunta la cita en su agenda. El negocio mantiene su número de siempre. Tú la montas, la mantienes y cobras una cuota al mes.</p></details>
     <details><summary>¿Cómo lo recibo?</summary><p>Es una guía digital. Pagas, la abres al momento en tu móvil u ordenador y también te llega al correo.</p></details>
     <details><summary>¿Qué necesito?</summary><p>Un ordenador, una cuenta de Google y ganas. Las herramientas del negocio cuestan unos pocos euros al mes al empezar, y dentro te decimos cuáles son antes de que gastes nada.</p></details>
     <details><summary>¿Cuánto voy a ganar?</summary><p>Lo decides tú: depende de los clientes que consigas. No te vamos a vender una cifra mágica. Dentro tienes cuánto cobrar a cada uno y cómo ir a por ellos.</p></details>
