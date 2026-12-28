@@ -5,8 +5,8 @@
 import crypto from 'node:crypto';
 import { kv, firma, enviar, LISTA, DATOS, BAJAS, WEB } from './avisame.js';
 
-export const ACTIVO = false; // se enciende con el sí de David
-const INICIO = '2026-12-28T18:00:00Z';
+export const ACTIVO = true; // encendido el 28-dic-2026 con el sí de David
+const INICIO = '2026-12-28T17:44:00Z';
 const HECHOS = 'secretosia:serie'; // hash correo -> último correo de la serie enviado (1, 2 o 3)
 const DIA = 24 * 3600 * 1000;
 const huella = (email) => crypto.createHash('sha256').update('recordatorio:' + email).digest('hex').slice(0, 32); // la misma de api/pago.js (drakarsia-asistente)
