@@ -34,6 +34,13 @@
     if (e2) window.medir('InitiateCheckout', { value: 19.99, currency: 'EUR', content_name: 'Estudio de Vídeos con IA', content_ids: ['estudio'], content_type: 'product', num_items: 1 });
     if (a) window.medir('InitiateCheckout', { value: 9.99, currency: 'EUR', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product', num_items: 1 });
   });
-  function iniciar() { var v = leer(); if (v === 'si') cargar(); else if (v !== 'no') aviso(); }
+  function iniciar() { var v = leer(); if (v === 'si') cargar(); else if (v !== 'no') alBajar(); }
+  // En las páginas de venta el aviso sale al bajar o a los 10 s: en la primera pantalla tapaba el botón de comprar (nada de Meta se carga antes de aceptar)
+  function alBajar() {
+    if (!document.querySelector('.hero .cta')) return aviso();
+    var h = false; function ya() { if (h) return; h = true; window.removeEventListener('scroll', mira); aviso(); }
+    function mira() { if (window.scrollY > 260) ya(); }
+    window.addEventListener('scroll', mira, { passive: true }); setTimeout(ya, 10000);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

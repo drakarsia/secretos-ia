@@ -30,11 +30,12 @@ export const SERIE = [
     dias: 4,
     asunto: 'Unos juegan con la IA. Otros cobran.',
     titular: 'Unos juegan con la IA. <span style="color:#fbbf24">Otros cobran por ella.</span>',
-    cuerpo: () => P('Ahora mismo hay negocios que pierden clientes todos los días por un problema muy tonto. La IA lo arregla. Muchos dueños ni lo saben.')
-      + P('Alguien se lo va a montar. Y ese alguien no tiene por qué ser informático.')
-      + P('Lo montas una vez, en un día, desde casa. Y el negocio te paga <b>cada mes</b> por tenerlo funcionando.')
-      + P('¿Qué problema es? Ese es el secreto. Lo que no es: ni criptomonedas, ni apuestas, ni convencer a tus amigos.')
-      + BOTON('Ver cómo funciona', guia(2))
+    cuerpo: () => P('Piensa en una peluquera con las manos llenas de tinte. Suena el teléfono y no puede contestar. Ese cliente cuelga y llama a la siguiente.')
+      + P('Diez llamadas perdidas a la semana, la mitad con ganas de cita, a 35&nbsp;€ cada una: <b>700&nbsp;€ al mes que se van</b>. Es un ejemplo, pero haz la cuenta con cualquiera que conozcas.')
+      + P('La IA ya sabe contestar ese teléfono, hablar como una persona y dar la cita. Alguien se lo va a montar. Y no tiene por qué ser informático.')
+      + P('Lo montas en un día, desde casa. Y el negocio te paga <b>cada mes</b> por tenerlo funcionando.')
+      + P('Escucha cómo suena una llamada de verdad y lee gratis lo mejor del primer capítulo:')
+      + BOTON('Escuchar la llamada', guia(2) + '#oyela')
   },
   {
     dias: 7,
@@ -42,17 +43,20 @@ export const SERIE = [
     titular: 'O lo haces tú, <span style="color:#fbbf24">o lo hace otro.</span>',
     cuerpo: () => P('Hace una semana querías sacarle partido a la IA. ¿Qué has hecho desde entonces?')
       + P('Aquí lo tienes todo masticado:')
-      + '<p style="font-size:17px;line-height:1.9;margin:0 0 16px">✓ Qué negocio montar<br>✓ Cómo montarlo, clic a clic<br>✓ Cuánto cobrar<br>✓ Dónde están tus primeros clientes<br>✓ Los mensajes para vender, ya escritos<br>✓ Un plan de 30 días</p>'
-      + P('Cuesta <b>9,99&nbsp;€</b> por tiempo limitado. Después, 49,99&nbsp;€. Lo pagas una vez, con Bizum o tarjeta, y lo abres al momento.')
+      + '<p style="font-size:17px;line-height:1.9;margin:0 0 16px">✓ La recepcionista con IA, lista para vender<br>✓ Cómo montarlo, clic a clic<br>✓ Cuánto cobrar<br>✓ Dónde están tus primeros clientes<br>✓ Los mensajes para vender, ya escritos<br>✓ Un plan de 30 días</p>'
+      + P('Cuesta <b>9,99&nbsp;€</b> por tiempo limitado. Después, 49,99&nbsp;€. Lo pagas una vez, con PayPal, Bizum o tarjeta, y lo abres al momento.')
       + BOTON('Lo quiero · 9,99&nbsp;€', guia(3))
       + P('Cuánto ganes depende de los clientes que consigas. El trabajo lo pones tú; el camino, nosotros.')
   }
 ];
 
-export function montar(n, email) {
+// Quien se apuntó en la página de EE. UU. recibe su página y sus precios en dólares
+const enDolares = (h) => h.replace(/\/guia\?/g, '/eeuu?').replace(/(\d+),(\d\d)&nbsp;€/g, '$$$1.$2').replace(/(\d+)&nbsp;€/g, '$$$1').replace('PayPal, Bizum o tarjeta', 'PayPal o tarjeta');
+
+export function montar(n, email, us) {
   const c = SERIE[n - 1];
   const baja = `${WEB}/api/avisame?baja=${encodeURIComponent(email)}&f=${firma(email)}`;
-  const cuerpo = c.cuerpo();
+  const cuerpo = us ? enDolares(c.cuerpo()) : c.cuerpo();
   const html = `<!DOCTYPE html><html lang="es"><body style="margin:0;background:#07060a;font-family:Segoe UI,Arial,sans-serif;color:#e7e5e4">
 <div style="max-width:560px;margin:0 auto;padding:36px 24px">
   <div style="letter-spacing:.28em;font-size:12px;font-weight:800;color:#fbbf24">SECRETOS IA</div>
@@ -90,14 +94,14 @@ export default async function handler(req, res) {
     const ahora = Date.now();
     for (let i = 0; i < planas.length && enviados < 40; i += 2) {
       const email = planas[i];
-      let alta; try { alta = Date.parse(JSON.parse(planas[i + 1]).fecha); } catch { continue; }
+      let alta, us; try { const d = JSON.parse(planas[i + 1]); alta = Date.parse(d.fecha); us = /^eeuu/.test(d.origen || ''); } catch { continue; }
       if (!(alta >= Date.parse(INICIO))) continue;
       const [ultimo, cuando] = String((await kv(['HGET', HECHOS, email])) || '0|0').split('|').map(Number);
       const n = toca(alta, ultimo, cuando, ahora);
       if (!n) continue;
       if (!(await kv(['SISMEMBER', LISTA, email])) || (await kv(['SISMEMBER', BAJAS, email])) || (await kv(['SISMEMBER', 'guia:compradores', huella(email)]))) continue;
       await kv(['HSET', HECHOS, email, `${n}|${ahora}`]); // antes de mandar: mejor perder un correo que repetirlo
-      await enviar(montar(n, email));
+      await enviar(montar(n, email, us));
       enviados += 1;
     }
   } catch (e) { console.error('serie', e); return res.status(500).json({ error: 'fallo' }); }

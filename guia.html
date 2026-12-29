@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://secretosia.com/og.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
-<!-- La portada cambia según el anuncio del que viene la persona (utm_content): Dos vecinos o El móvil (por defecto) -->
-<script>if(/utm_content=dos_vecinos/.test(location.search))document.documentElement.className='vecinos';if(/utm_content=sin_misterios/.test(location.search))document.documentElement.className='sinmis'</script>
+<!-- 29-dic: TODOS ven qué negocio es (antes solo «Sin misterios»): con el secreto tapado, 40 tocaron «Pagar» y nadie compró. Para volver atrás, poner la clase solo con utm_content=sin_misterios -->
+<script>document.documentElement.className='sinmis'+(/utm_content=(el_movil|eeuu_celular)/.test(location.search)?' vmovil':'')</script>
 <style>html:not(.sinmis) .solo-claro{display:none!important}.sinmis .solo-claro{display:block}.sinmis .solo-marcos,.sinmis .solo-vecinos,.sinmis .no-claro{display:none!important}.sinmis b.solo-claro,.sinmis li.solo-claro{display:revert}</style>
 <style>
   @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
@@ -116,6 +116,13 @@
   .claro-pago { list-style:none; margin:0 0 20px; } .claro-pago li { position:relative; padding:9px 0 9px 28px; font-size:16px; line-height:1.4; color:#43365a; } .claro-pago li::before { content:'✓'; position:absolute; left:2px; font-weight:900; color:#1a7f37; } .claro-pago b { color:var(--tinta); }
   .pago { max-height:calc(100dvh - 24px); overflow:auto; }
   .gratis { border-top:1.5px solid rgba(27,16,48,.16); margin-top:26px; padding-top:18px; } .gratis > p:not(.nota) { font-size:16px; line-height:1.4; color:#43365a; margin:0 0 12px; } .gratis button { width:100%; margin:10px 0 8px; padding:15px; font:inherit; font-weight:900; font-size:17px; border:2px solid var(--tinta); border-radius:12px; background:#fff; color:var(--tinta); cursor:pointer; } .gratis button:focus-visible { outline:3px solid #b98200; }
+  .sinmis .hero .img { height:clamp(150px,29vh,360px); object-position:50% 22%; } .sinmis h1 { font-size:clamp(31px,9vw,52px); } .sinmis .hero .texto { margin-top:-34px; }
+  .previa { display:none; font-weight:800; font-size:17px; color:var(--oro); margin-bottom:8px; } .vmovil .previa { display:block; } .vmovil .hero .texto { margin-top:-8px; }
+  .cap { background:#fff; color:var(--tinta); border-radius:22px; padding:28px 20px 24px; margin-top:22px; } .cap .et { display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; background:#ede4ff; color:#5b21b6; border-radius:99px; padding:6px 13px; margin-bottom:14px; }
+  .cap h3 { font-family:"Archivo Black","Arial Black",sans-serif; font-weight:400; font-size:25px; line-height:1.12; letter-spacing:-.02em; margin:24px 0 10px; } .cap .et + h3 { margin-top:0; } .cap p { font-size:17.5px; line-height:1.55; color:#372a50; } .cap p b { color:var(--tinta); }
+  .cap table { width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:16px; } .cap td { padding:11px 4px; border-top:1px solid rgba(27,16,48,.15); line-height:1.3; } .cap td:last-child { text-align:right; font-weight:900; white-space:nowrap; } .cap tr:last-child td { font-weight:900; font-size:19px; color:#b3261e; border-top:2px solid var(--tinta); }
+  .cap .cita { background:#fff3d1; border-radius:14px; padding:16px; font-weight:700; color:var(--tinta); margin:14px 0; } .cap .cta { margin-top:22px; }
+  .duda { background:var(--papel); color:var(--tinta); border-radius:22px; padding:26px 20px 16px; margin-top:26px; } .duda .gratis { border:0; margin:0; padding:0; } .duda label.t { display:block; font-family:"Archivo Black","Arial Black",sans-serif; font-size:24px; line-height:1.12; margin-bottom:8px; } .duda input { width:100%; font:inherit; font-size:18px; padding:15px 14px; border:2px solid #8b7ca6; border-radius:12px; background:#fff; color:var(--tinta); } .duda .nota { font-size:13.5px; line-height:1.4; color:#5d5073; text-align:center; } .duda .nota a { color:#5d5073; }
 </style>
 </head>
 <body>
@@ -127,9 +134,10 @@
   <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
   <div class="texto">
     <h1 class="solo-marcos">Tu móvil ya hace ganar dinero a otros. <em>Que lo gane para ti.</em></h1>
+    <p class="previa">Tu móvil ya hace ganar dinero a otros. Que lo gane para ti:</p>
     <h1 class="solo-claro">Monta recepcionistas con IA. <em>Y cobra cada mes.</em></h1>
     <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
-    <p class="sub solo-claro">Peluquerías, talleres y clínicas pierden clientes porque no pueden coger el teléfono. Tú les pones una IA que contesta, habla como una persona y da la cita. Lo montas en un solo día, desde casa.</p>
+    <p class="sub solo-claro">Muchos negocios pierden clientes por no coger el teléfono. Tú les pones una IA que contesta y da la cita. Lo montas en un día, desde casa.</p>
     <p class="sub no-claro">Tu propio negocio con inteligencia artificial. Lo montas en un solo día, desde casa y casi sin inversión. Y cada cliente te paga todos los meses.</p>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
     <p class="seguro">PayPal, Bizum o tarjeta. Lo tienes al momento.</p>
@@ -159,8 +167,25 @@
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
   </div></div>
 
+  <section class="w" id="capitulo">
+    <h2>Empieza a leerlo ahora. <em>Gratis.</em></h2>
+    <p>Lo mejor del capítulo 1. Si no te convence, no pagues nada.</p>
+    <div class="cap"><span class="et">CAPÍTULO 1</span>
+      <h3>El teléfono que nadie coge</h3>
+      <p>Piensa en la peluquera con las manos llenas de tinte. El dentista en mitad de un empaste. El mecánico debajo de un coche. <b>Suena el teléfono y no pueden cogerlo.</b></p>
+      <p>Ese cliente no deja mensaje. Cuelga y llama al siguiente negocio de Google.</p>
+      <h3>Haz las cuentas del dueño</h3>
+      <p>Esta es la cuenta que le vas a hacer a cada cliente. Por ejemplo, una peluquería:</p>
+      <table><tr><td>Llamadas sin contestar a la semana</td><td>10</td></tr><tr><td>La mitad quería cita</td><td>5 citas</td></tr><tr><td>Precio medio de una cita</td><td>35&nbsp;€</td></tr><tr><td>Lo que pierde al mes</td><td>700&nbsp;€</td></tr></table>
+      <p class="cita">«Si tu recepcionista te recupera dos citas al mes, ya está pagada.»</p>
+      <p>Los dueños no tienen tiempo ni ganas de montarlo. Necesitan a alguien que se lo deje funcionando y se lo mantenga. <b>Ese alguien vas a ser tú.</b></p>
+      <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero los otros 13 capítulos · 9,99&nbsp;€</a>
+    </div>
+    <div class="duda"><form class="gratis" data-gratis="capitulo" novalidate><label class="t" for="g1">¿Aún no lo ves claro?</label><p>Pruébanos gratis. Te mandamos <b>13 secretos de la IA</b> para copiar y pegar en ChatGPT o en la IA que uses.</p><input type="email" id="g1" name="email" autocomplete="email" inputmode="email" placeholder="Tu correo" required><button type="submit">Mándamelos gratis</button><p class="nota" role="status">También te llegarán avisos de Secretos IA. Te das de baja con un clic. <a href="/privacidad.html">Privacidad</a></p></form></div>
+  </section>
+
   <section class="mira" id="dentro">
-    <div class="w"><h2>Míralo <em>por dentro</em></h2><p>Borroso, claro. Cuando sea tuyo, lo verás entero.</p></div>
+    <div class="w"><h2>Y esto es <em>lo que sigue</em></h2><p>Borroso, claro. Cuando sea tuyo, lo verás entero.</p></div>
     <div class="tira"><figure><img src="/img/dentro-1.webp" width="600" height="650" loading="lazy" alt="Tu plan de 30 días, con el texto borroso"></figure><figure><img src="/img/dentro-2.webp" width="600" height="650" loading="lazy" alt="Los mensajes que funcionan, con el texto borroso"></figure><figure><img src="/img/dentro-3.webp" width="600" height="650" loading="lazy" alt="Qué contestar a cada pega y cómo cerrar, con el texto borroso"></figure><figure><img src="/img/dentro-4.webp" width="600" height="650" loading="lazy" alt="Qué cobrar: montas una vez, cobras cada mes, con el texto borroso"></figure><figure><img src="/img/dentro-5.webp" width="600" height="650" loading="lazy" alt="Tu copiloto: el texto para tu IA, con el texto borroso"></figure></div>
     <div class="w leer"><p class="et">ESTO SÍ TE LO DEJAMOS LEER</p><p><b>Cuando te digan «Me lo pienso»:</b><br>«Claro. Te la dejo con tu nombre unos días, la pruebas tranquilo y me dices».</p><p><b>Cuando pregunten «¿Y cuánto cuesta?»:</b><br>«Menos que un café al día».</p><p class="fin">Copias, pegas y envías. Así, para cada cosa que te puedan decir.</p></div>
 </section>
@@ -205,6 +230,8 @@
     <details class="no-claro"><summary>¿Qué negocio es?</summary><p>Ese es el secreto, y se sabe nada más abrirlo. Lo que no es: ni criptomonedas, ni apuestas, ni convencer a tus amigos para que entren. Es un negocio de verdad, con clientes de verdad, que vendes por internet a cualquier parte del mundo.</p></details><details class="solo-claro"><summary>¿Qué vendo exactamente?</summary><p>Una recepcionista con inteligencia artificial que coge el teléfono cuando el negocio no puede, resuelve dudas y apunta la cita en su agenda. El negocio mantiene su número de siempre. Tú la montas, la mantienes y cobras una cuota al mes.</p></details>
     <details><summary>¿Cómo lo recibo?</summary><p>Es una guía digital. Pagas, la abres al momento en tu móvil u ordenador y también te llega al correo.</p></details>
     <details><summary>¿Qué necesito?</summary><p>Un ordenador, una cuenta de Google y ganas. Las herramientas del negocio cuestan unos pocos euros al mes al empezar, y dentro te decimos cuáles son antes de que gastes nada.</p></details>
+    <details><summary>¿Tengo que saber programar?</summary><p>No. Todo se hace con clics y copiando los textos de la guía. Tu primera recepcionista te lleva un día; las siguientes, mucho menos.</p></details>
+    <details><summary>¿Y si me atasco?</summary><p>Dentro tienes un texto para pegar en tu IA, que te guía paso a paso. Y si sigues atascado, escríbenos a hola@secretosia.com.</p></details>
     <details><summary>¿Cuánto voy a ganar?</summary><p>Lo decides tú: depende de los clientes que consigas. No te vamos a vender una cifra mágica. Dentro tienes cuánto cobrar a cada uno y cómo ir a por ellos.</p></details>
     <details><summary>¿Quién está detrás?</summary><p>Drakarsia, S.L., una empresa de inteligencia artificial de Reus (Tarragona). En tu banco verás el cargo como «DRAKARSIA* SECRETOS IA». Si necesitas algo, escríbenos a hola@secretosia.com.</p></details>
   </section>
@@ -249,26 +276,26 @@ if('IntersectionObserver' in window){var v={};var o=new IntersectionObserver(fun
 (function(){var o=(location.search.match(/utm_content=(\w+)/)||[])[1]||'',hechos={};
 function paso(p){if(hechos[p])return;hechos[p]=1;var u='/api/pasos?p='+p+'&o='+encodeURIComponent(o);try{navigator.sendBeacon?navigator.sendBeacon(u):fetch(u,{method:'POST',keepalive:true})}catch(e){}}
 paso('visita');
-if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paso(e.target.id==='precio'?'precio':'indice')})},{threshold:.15});ob.observe(document.querySelector('.papel'));ob.observe(document.getElementById('precio'))}
+if('IntersectionObserver' in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paso(e.target.id==='precio'?'precio':'indice')})},{threshold:.15});ob.observe(document.querySelector('.papel'));ob.observe(document.getElementById('precio'));var oc=new IntersectionObserver(function(es){if(es[0].isIntersecting){paso('capitulo');oc.disconnect()}},{threshold:.1});oc.observe(document.querySelector('.cap'))}
 /* Comprar abre primero el resumen (qué se lleva, quién cobra); de ahí, al pago */
 var rs=document.getElementById('resumen');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="accion=guia"]');if(!a)return;
 e.stopPropagation();
-if(!a.hasAttribute('data-pagar')&&rs&&rs.showModal){e.preventDefault();paso('caja');if(!hechos.ic){hechos.ic=1;medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})}if(!rs.open)rs.showModal();return}
-try{sessionStorage.setItem('pagando',Date.now())}catch(x){}paso('pagar');if(dl.open)dl.close();if(rs&&rs.open)setTimeout(function(){rs.close()},800)},true);
+if(!a.hasAttribute('data-pagar')&&rs&&rs.showModal){e.preventDefault();paso('caja');if(!rs.open)rs.showModal();return}
+try{sessionStorage.setItem('pagando',Date.now())}catch(x){}paso('pagar');if(!hechos.ic){hechos.ic=1;medir('InitiateCheckout',{value:9.99,currency:'EUR',content_name:'El Secreto de la IA',content_ids:['guia'],content_type:'product',num_items:1})}if(dl.open)dl.close();if(rs&&rs.open)setTimeout(function(){rs.close()},800)},true);
 if(rs)rs.addEventListener('click',function(e){if(e.target===rs||e.target.closest('.cerrar'))rs.close()});
 /* Los 13 secretos gratis para quien aún no se decide */
 document.querySelectorAll('[data-gratis]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button'),n=f.querySelector('.nota'),t=b.textContent;
 if(!f.email.checkValidity()){n.textContent='Revisa el correo: parece que falta algo.';f.email.focus();return}
 b.disabled=true;b.textContent='Enviando…';
-fetch('/api/avisame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,origen:'guia-duda '+(o||'directo')})}).then(function(r){if(!r.ok)throw 0;paso('gratis');medir('Lead');f.innerHTML='<label class="t">¡Hecho! Ya son tuyos.</label><p>Te los hemos mandado al correo. O ábrelos ahora mismo:</p><a class="cta" href="/regalo?dentro=1">Abrir mis 13 secretos</a>'}).catch(function(){b.disabled=false;b.textContent=t;n.textContent='No ha salido. Prueba otra vez en un momento.'})})});
+fetch('/api/avisame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,origen:'guia-'+(f.dataset.gratis||'duda')+' '+(o||'directo')})}).then(function(r){if(!r.ok)throw 0;paso('gratis');medir('Lead');f.innerHTML='<label class="t">¡Hecho! Ya son tuyos.</label><p>Te los hemos mandado al correo. O ábrelos ahora mismo:</p><a class="cta" href="/regalo?dentro=1">Abrir mis 13 secretos</a>'}).catch(function(){b.disabled=false;b.textContent=t;n.textContent='No ha salido. Prueba otra vez en un momento.'})})});
 /* Si vuelve del pago sin comprar: una pregunta, una vez, con respuesta al momento (solo se suma cuántos eligen cada motivo) */
 var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con PayPal o Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: PayPal, Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Ahora cuesta 9,99 €, por tiempo limitado; después, 49,99 €. Guárdate esta página.'};
 function volver(){var t=0;try{t=+sessionStorage.getItem('pagando')||0}catch(x){}if(!t&&!/[?&]volver=1/.test(location.search))return;try{sessionStorage.removeItem('pagando');if(sessionStorage.getItem('visto'))return;sessionStorage.setItem('visto',1)}catch(x){}if(!dl||!dl.showModal||dl.open)return;paso('vuelve');dl.showModal()}
 window.addEventListener('pageshow',volver);
 dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.cerrar'))return dl.close();var b=e.target.closest('[data-v]');if(!b)return;paso(b.dataset.v);document.getElementById('vt').textContent=b.textContent;document.getElementById('vr').textContent=T[b.dataset.v];document.getElementById('vo').hidden=true;document.getElementById('vc').hidden=false});
 })();
-(function(){var a=document.getElementById('aud'),b=document.getElementById('play'),i=document.getElementById('ico');if(!a)return;b.addEventListener('click',function(){a.paused?a.play():a.pause()});a.onplay=function(){i.textContent='❚❚'};a.onpause=a.onended=function(){i.textContent='▶'}})();
+(function(){var a=document.getElementById('aud'),b=document.getElementById('play'),i=document.getElementById('ico');if(!a)return;b.addEventListener('click',function(){a.paused?a.play():a.pause()});a.onplay=function(){i.textContent='❚❚';try{navigator.sendBeacon('/api/pasos?p=play&o='+encodeURIComponent((location.search.match(/utm_content=(\w+)/)||[])[1]||''))}catch(x){}};a.onpause=a.onended=function(){i.textContent='▶'}})();
 </script>
 <script>
 /* Quien llega desde Instagram o Facebook navega dentro de la app, donde no salen Apple Pay ni Google Pay: se le ofrece abrir el pago en su navegador (el botón normal sigue igual) */
