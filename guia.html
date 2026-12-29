@@ -132,7 +132,7 @@
     <p class="sub solo-claro">Peluquerías, talleres y clínicas pierden clientes porque no pueden coger el teléfono. Tú les pones una IA que contesta, habla como una persona y da la cita. Lo montas en un solo día, desde casa.</p>
     <p class="sub no-claro">Tu propio negocio con inteligencia artificial. Lo montas en un solo día, desde casa y casi sin inversión. Y cada cliente te paga todos los meses.</p>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero · 9,99&nbsp;€</a>
-    <p class="seguro">Bizum o tarjeta. Lo tienes al momento.</p>
+    <p class="seguro">PayPal, Bizum o tarjeta. Lo tienes al momento.</p>
   </div>
 </header>
 
@@ -178,7 +178,7 @@
   <section class="w">
     <h2>¿Y cuando <em>pagas?</em></h2>
     <ol class="pasos">
-      <li><strong>Pagas con Bizum o tarjeta</strong><span>En la página segura de Stripe. Nosotros nunca vemos tu tarjeta.</span></li>
+      <li><strong>Pagas con PayPal, Bizum o tarjeta</strong><span>En la página segura de Stripe. Nosotros nunca vemos tu tarjeta.</span></li>
       <li><strong>La abres al momento</strong><span>Te sale el botón en cuanto termina el pago.</span></li>
       <li><strong>Te llega también al correo</strong><span>Con un enlace que puedes volver a usar.</span></li>
       <li><strong>¿Te atascas? Contesta a ese correo</strong><span>Te ayudamos.</span></li>
@@ -197,7 +197,7 @@
       <li>La IA que te guía</li>
     </ul>
     <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Lo quiero ahora</a>
-    <p class="seguro">🔒 Bizum o tarjeta. Un solo pago, IVA incluido.<br>Lo tienes al momento, y también en tu correo.</p>
+    <p class="seguro">🔒 PayPal, Bizum o tarjeta. Un solo pago, IVA incluido.<br>Lo tienes al momento, y también en tu correo.</p>
   </div></div>
 
   <section class="w">
@@ -229,7 +229,7 @@
     <li><b>Hay una empresa detrás.</b> Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».</li>
   </ul>
   <a class="cta" data-pagar href="https://app.drakarsia.com/api/pago?accion=guia">Pagar 9,99&nbsp;€</a>
-  <p class="nota" style="margin-top:18px">Bizum o tarjeta. IVA incluido. ¿Dudas? <a href="mailto:hola@secretosia.com">hola@secretosia.com</a></p>
+  <p class="nota" style="margin-top:18px">PayPal, Bizum o tarjeta. IVA incluido. ¿Dudas? <a href="mailto:hola@secretosia.com">hola@secretosia.com</a></p>
 </div></dialog>
 <dialog class="pago" id="vuelve" aria-labelledby="vt"><div class="dentro">
   <button type="button" class="cerrar" aria-label="Cerrar">×</button>
@@ -263,7 +263,7 @@ if(!f.email.checkValidity()){n.textContent='Revisa el correo: parece que falta a
 b.disabled=true;b.textContent='Enviando…';
 fetch('/api/avisame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,origen:'guia-duda '+(o||'directo')})}).then(function(r){if(!r.ok)throw 0;paso('gratis');medir('Lead');f.innerHTML='<label class="t">¡Hecho! Ya son tuyos.</label><p>Te los hemos mandado al correo. O ábrelos ahora mismo:</p><a class="cta" href="/regalo?dentro=1">Abrir mis 13 secretos</a>'}).catch(function(){b.disabled=false;b.textContent=t;n.textContent='No ha salido. Prueba otra vez en un momento.'})})});
 /* Si vuelve del pago sin comprar: una pregunta, una vez, con respuesta al momento (solo se suma cuántos eligen cada motivo) */
-var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Ahora cuesta 9,99 €, por tiempo limitado; después, 49,99 €. Guárdate esta página.'};
+var dl=document.getElementById('vuelve'),T={fio:'Es normal. El cobro lo hace Stripe y nosotros nunca vemos tu tarjeta; también puedes pagar con PayPal o Bizum. Detrás hay una empresa de verdad: Drakarsia, S.L., de Reus. En tu banco verás «DRAKARSIA* SECRETOS IA».',que:'Es un negocio de verdad, con clientes de verdad que te pagan cada mes. No son criptomonedas, ni apuestas, ni convencer a tus amigos. Dentro tienes cómo montarlo, cuánto cobrar, dónde están los clientes y qué escribirles. Cuánto ganas depende de los que consigas.',fallo:'Vaya, lo sentimos. Prueba con el otro método: PayPal, Bizum o tarjeta. Si sigue sin ir, escríbenos a hola@secretosia.com y te ayudamos.',luego:'Sin problema. Ahora cuesta 9,99 €, por tiempo limitado; después, 49,99 €. Guárdate esta página.'};
 function volver(){var t=0;try{t=+sessionStorage.getItem('pagando')||0}catch(x){}if(!t&&!/[?&]volver=1/.test(location.search))return;try{sessionStorage.removeItem('pagando');if(sessionStorage.getItem('visto'))return;sessionStorage.setItem('visto',1)}catch(x){}if(!dl||!dl.showModal||dl.open)return;paso('vuelve');dl.showModal()}
 window.addEventListener('pageshow',volver);
 dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.cerrar'))return dl.close();var b=e.target.closest('[data-v]');if(!b)return;paso(b.dataset.v);document.getElementById('vt').textContent=b.textContent;document.getElementById('vr').textContent=T[b.dataset.v];document.getElementById('vo').hidden=true;document.getElementById('vc').hidden=false});
