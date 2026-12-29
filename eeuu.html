@@ -258,5 +258,12 @@ dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.cer
 })();
 (function(){var a=document.getElementById('aud'),b=document.getElementById('play'),i=document.getElementById('ico');if(!a)return;b.addEventListener('click',function(){a.paused?a.play():a.pause()});a.onplay=function(){i.textContent='❚❚'};a.onpause=a.onended=function(){i.textContent='▶'}})();
 </script>
+<script>
+/* Quien llega desde Instagram o Facebook navega dentro de la app, donde no salen Apple Pay ni Google Pay: se le ofrece abrir el pago en su navegador (el botón normal sigue igual) */
+(function(){var u=navigator.userAgent,app=/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance/i.test(u),ios=/iPhone|iPad|iPod/i.test(u),and=/Android/i.test(u);if(!app||!(ios||and))return;
+document.querySelectorAll('dialog a[data-pagar]').forEach(function(a){if(a.id==='vc')return;var l=a.href.replace(/^https:\/\//,''),b=document.createElement('a');b.href=ios?'x-safari-https://'+l:'intent://'+l+'#Intent;scheme=https;action=android.intent.action.VIEW;end';
+b.textContent=ios?'Pagar con Apple Pay (abre Safari)':'Pagar con Google Pay (abre tu navegador)';b.style.cssText='display:block;text-align:center;margin-top:16px;padding:13px;border-radius:12px;border:2px solid currentColor;font-weight:800;color:inherit;text-decoration:none;font-size:17px';
+b.addEventListener('click',function(e){e.stopPropagation();try{navigator.sendBeacon('/api/pasos?p=fuera&o='+encodeURIComponent((location.search.match(/utm_content=(\w+)/)||[])[1]||'')+(/estudio/.test(l)?'&m=estudio':''))}catch(x){}});a.insertAdjacentElement('afterend',b)})})();
+</script>
 </body>
 </html>
