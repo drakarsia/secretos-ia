@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Secreto de la IA para ser rentable · Secretos IA</title>
-<meta name="description" content="Llévate gratis 13 secretos de la inteligencia artificial para ahorrar tiempo y sacarle el máximo partido a ChatGPT, Claude o la IA que uses. Listos para copiar y pegar.">
+<title>Secretos IA · Haz que la inteligencia artificial trabaje para ti</title>
+<meta name="description" content="Monta tu propio negocio con IA en un día o haz vídeos animados con solo decir el tema. Pago único, al momento. Y 13 secretos gratis para empezar.">
 <meta property="og:title" content="Llévate gratis 13 secretos de la IA">
 <meta property="og:description" content="13 secretos de la IA gratis, listos para copiar y pegar. Déjanos tu correo y ábrelos ahora mismo.">
 <meta property="og:image" content="https://secretosia.com/og.jpg">
@@ -89,50 +89,86 @@
     .fijo a { display: block; text-align: center; padding: 15px; border-radius: 14px; background: linear-gradient(90deg, var(--oro), var(--oro2)); color: #1c1003; font-weight: 900; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
     footer { padding-bottom: 90px; }
   }
+
+  /* Portada con todos los productos (29-dic-2026). Para añadir uno: copiar un bloque <a class="prod"> */
+  .marca nav { display: flex; gap: 18px; }
+  .marca nav a { color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .tope { text-align: center; padding: 20px 0 6px; }
+  .tope h1, .tope .sub, .prod h2, .gratis h2 { text-wrap: balance; }
+  .tope h1 { margin: 0 auto 12px; max-width: 820px; font-size: clamp(34px, 5.4vw, 58px); }
+  .tope .sub { margin: 0 auto; }
+  .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+  .prod { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; color: #fff; border: 2px solid rgba(251,191,36,.6); background: #14100a; transition: transform .15s; }
+  .prod:hover { transform: translateY(-3px); }
+  .prod:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .prod .foto { height: 230px; background-size: cover; background-position: center; display: grid; place-items: center; }
+  .prod .foto img { height: 190px; width: auto; }
+  .prod .txt { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .prod h2 { font-size: clamp(23px, 2.6vw, 28px); line-height: 1.12; font-weight: 900; margin-bottom: 8px; }
+  .prod p { font-size: 16.5px; line-height: 1.45; color: #e7e5e4; margin-bottom: 16px; }
+  .prod .pre { margin-top: auto; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .prod .pre b { font-size: 38px; line-height: 1; font-weight: 900; }
+  .prod .pre span { font-size: 15px; color: #e7e5e4; }
+  .prod .ir { display: block; text-align: center; margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--oro); color: #1c1003; font-weight: 900; font-size: 18px; }
+  .prod.morado { background: #6d28d9; border-color: #ffc02e; }
+  .prod.morado .foto { background: #7c3aed; }
+  .prod.morado p, .prod.morado .pre span { color: #f3e8ff; }
+  .pagos { text-align: center; color: #d6d3d1; font-size: 15px; margin: 18px 0 0; }
+  .gratis { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin-top: 40px; border: 1px solid rgba(251,191,36,.35); border-radius: 24px; padding: 28px; background: rgba(255,255,255,.03); }
+  .gratis h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.12; font-weight: 900; margin-bottom: 8px; }
+  .gratis p { color: #d6d3d1; }
+  @media (max-width: 820px) { .prods, .gratis { grid-template-columns: 1fr; } .gratis { padding: 22px; gap: 16px; } .prod .foto { height: 180px; } .prod .foto img { height: 150px; } .tope { padding-top: 6px; } .marca { padding: 18px 0; } .marca b { letter-spacing: .14em; } }
 </style>
 </head>
 <body>
 <div class="envoltorio">
-  <div class="marca"><b>SECRETOS IA</b><span><a href="/guia" style="color:var(--oro);font-weight:800;margin-right:18px">La guía</a><a href="/estudio?utm_content=portada" style="color:var(--oro);font-weight:800;margin-right:18px">El Estudio 🎬</a><a href="#apuntarme">13 gratis →</a></span></div>
+  <div class="marca"><b>SECRETOS IA</b><nav aria-label="Principal"><a href="#productos">Productos</a><a href="#apuntarme">Gratis</a></nav></div>
 
-  <div class="portada">
+  <div class="tope">
+    <h1>La IA ya está aquí. <span>Haz que trabaje para ti.</span></h1>
+    <p class="sub">Elige por dónde empiezas. Pagas una vez y lo tienes al momento.</p>
+  </div>
+
+  <div class="prods" id="productos">
+    <a class="prod" href="/guia?utm_content=portada">
+      <span class="foto" style="background-image:url(/img/ella.webp);background-position:center 24%"></span>
+      <span class="txt">
+        <h2>Monta tu propio negocio con IA en un día</h2>
+        <p>El Secreto de la IA para ser rentable: qué vender, cómo montarlo y cómo conseguir clientes, desde casa y sin programar.</p>
+        <span class="pre"><b>9,99 €</b><span>por tiempo limitado · después, 49,99 €</span></span>
+        <span class="ir">Quiero el secreto</span>
+      </span>
+    </a>
+    <a class="prod morado" href="/estudio?utm_content=portada">
+      <span class="foto"><img src="/img/estudio/carpeta2.webp" alt="" width="232" height="190"></span>
+      <span class="txt">
+        <h2>Haz vídeos animados con solo decir el tema</h2>
+        <p>El Estudio de Vídeos: cargas una carpeta en tu IA y ella pone el guion, la voz, los dibujos y la música.</p>
+        <span class="pre"><b>19,99 €</b><span>por tiempo limitado · después, 99,99 €</span></span>
+        <span class="ir">Quiero mi estudio</span>
+      </span>
+    </a>
+  </div>
+  <p class="pagos">🔒 PayPal, Bizum o tarjeta · IVA incluido · Te llega también por correo</p>
+
+  <div class="gratis" id="apuntarme">
+    <div><h2>¿Prefieres probar antes? <span style="color:var(--oro)">Llévate 13 secretos gratis</span></h2>
+    <p>Trucos para copiar y pegar en tu IA. Entras al momento con tu correo.</p></div>
     <div>
-      <span class="cinta"><span class="punto"></span> El secreto definitivo · Descarga inmediata</span>
-      <h1>El Secreto de la IA <span>para ser rentable</span></h1>
-      <p class="sub">El método paso a paso para montar <b>tu propio pequeño negocio con inteligencia artificial</b>, desde casa y casi sin inversión. Lo que casi nadie te cuenta, te lo damos masticado.</p>
-      <ul style="list-style:none;margin:18px 0 0;padding:0;max-width:560px">
-        <li style="padding:6px 0 6px 30px;position:relative;color:#e7e5e4;font-size:16.5px">🔒 Qué vender, a quién y cómo, desde tu casa</li>
-        <li style="padding:6px 0 6px 30px;position:relative;color:#e7e5e4;font-size:16.5px">🔒 Montarlo en un solo día, sin programar</li>
-        <li style="padding:6px 0 6px 30px;position:relative;color:#e7e5e4;font-size:16.5px">🔒 Cómo conseguir clientes que te pagan cada mes</li>
-      </ul>
-      <div style="margin-top:22px;max-width:560px;border:1px solid rgba(251,191,36,.6);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(251,191,36,.10),rgba(255,255,255,.02))">
-        <div style="margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:15.5px;line-height:1.4;text-align:center"><b>9,99 € por tiempo limitado</b> · después, 49,99 €</div><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-size:46px;color:#fff;line-height:1">9,99 €</b><span style="color:var(--gris)">pago único · IVA incluido · Lo tienes al momento</span></div>
-        <a href="/guia" style="display:block;text-align:center;text-decoration:none;padding:18px 22px;border-radius:14px;background:linear-gradient(90deg,var(--oro),var(--oro2,#f59e0b));color:#1c1003;font-weight:900;font-size:19px">Quiero el secreto · 9,99 €</a>
-        <p style="text-align:center;color:var(--gris);font-size:13.5px;margin-top:10px">🔒 Pago seguro con Bizum o tarjeta · Te llega también por correo</p>
-      </div>
-      <div class="caja-lista" id="apuntarme" style="margin-top:18px;padding:16px 18px;opacity:.95">
-        <h3 style="font-size:16px">🎁 ¿Aún no te decides? Llévate gratis 13 secretos de la IA</h3>
-        <p style="font-size:14px;margin-bottom:10px">Trucos para copiar y pegar en tu IA. Entras al momento con tu correo.</p>
-        <form class="formu">
+      <form class="formu">
           <input type="email" name="email" placeholder="Tu correo electrónico" required autocomplete="email">
           <button class="cta" type="submit">Quiero los 13 gratis</button>
         </form>
-        <p class="legal-form">Te mandaremos los secretos y alguna novedad de vez en cuando. Puedes darte de baja cuando quieras. <a href="/privacidad.html">Privacidad</a>.</p>
-        <p style="font-size:13px;opacity:.75;margin-top:10px">También te llegarán avisos de Secretos IA. Te das de baja con un clic. <a href="/privacidad.html" style="color:inherit">Privacidad</a></p>
+      <p class="legal-form">Te mandaremos los secretos y alguna novedad de vez en cuando. Te das de baja con un clic. <a href="/privacidad.html">Privacidad</a>.</p>
       <p class="ok">✅ ¡Dentro! Abriendo tus secretos…</p>
-        <p class="error">No se ha podido guardar. Revisa el correo e inténtalo de nuevo.</p>
-      </div>
-    </div>
-    <div class="video">
-      <video src="/video.mp4" poster="/poster.jpg" autoplay muted loop playsinline preload="metadata" id="vid"></video>
-      <button class="sonido" id="sonido" type="button">🔊 Activar sonido</button>
+      <p class="error">No se ha podido guardar. Revisa el correo e inténtalo de nuevo.</p>
     </div>
   </div>
 </div>
 
 <section>
   <div class="envoltorio">
-    <h2 class="titulo">Los 13 secretos <span>que te llevas</span></h2>
+    <h2 class="titulo">Los 13 secretos <span>que te llevas gratis</span></h2>
     <p class="intro">Cada secreto es un texto ya escrito que pegas en ChatGPT, Claude o la IA que uses. Funciona desde el primer minuto, aunque nunca hayas usado la IA.</p>
     <ol class="secretos">
       <li><b>1</b>Tu asesor de negocios personal</li>
@@ -153,31 +189,6 @@
   </div>
 </section>
 
-<section id="estudio">
-  <div class="envoltorio"><a href="/estudio?utm_content=portada" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;background:#7c3aed;border:3px solid #ffc02e;border-radius:24px;padding:22px;color:#fff;text-decoration:none;"><img src="/img/estudio/carpeta2.webp" alt="" width="170" height="139" loading="lazy" style="flex:none"><span style="flex:1 1 260px"><b style="display:inline-block;background:#ff4d6d;border-radius:8px;padding:3px 10px;font-size:13px">NUEVO</b><b style="display:block;font-size:25px;line-height:1.12;margin:9px 0 7px">Deja de ver vídeos virales. Empieza a hacerlos.</b><span style="display:block;font-size:16.5px;line-height:1.42">Carga esta carpeta en tu IA y te hace vídeos animados enteros: guion, voz, dibujos y música.</span><b style="display:inline-block;margin-top:13px;background:#ffc02e;color:#1c1003;border-radius:12px;padding:12px 18px;font-size:17px">Ver mi estudio · 19,99&nbsp;€</b></span></a></div>
-</section>
-
-<section id="definitivo">
-  <div class="envoltorio">
-    <span class="cinta" style="display:flex;width:max-content;margin:0 auto 16px"><span class="punto"></span> Edición privada · Descarga inmediata</span>
-    <h2 class="titulo">El secreto <span>definitivo</span></h2>
-    <p class="intro">Los 13 secretos te ahorran horas. Este va mucho más allá: <b style="color:#fff">«El Secreto de la IA para ser rentable»</b>, el método paso a paso para montar tu propio pequeño negocio con inteligencia artificial, desde casa y casi sin inversión. Lo que casi nadie te cuenta.</p>
-    <div style="max-width:640px;margin:0 auto;border:1px solid rgba(251,191,36,.55);border-radius:22px;padding:28px;background:linear-gradient(180deg,rgba(251,191,36,.08),rgba(255,255,255,.02))">
-      <ul style="list-style:none;margin:0 0 22px;padding:0">
-        <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 El negocio con IA que puedes montar en un día</li>
-        <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 Las herramientas exactas y cuánto cuestan, sin programar</li>
-        <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 El montaje completo, clic a clic, y cómo venderlo por internet</li>
-        <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 Cómo conseguir tus primeros clientes y qué cobrar</li>
-        <li style="padding:9px 0 9px 30px;position:relative;color:#e7e5e4;font-size:17px">🔒 La fórmula completa, con tu plan de 30 días</li>
-      </ul>
-      <div style="margin:0 0 14px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;font-size:15.5px;line-height:1.4;text-align:center"><b>9,99 € por tiempo limitado</b> · después, 49,99 €</div><div style="text-align:center;margin-bottom:16px"><b style="font-size:46px;color:#fff">9,99 €</b> <span style="color:var(--gris)">pago único · IVA incluido</span></div>
-      <a href="/guia" style="display:block;text-align:center;text-decoration:none;padding:18px 22px;border-radius:14px;background:linear-gradient(90deg,var(--oro),var(--oro2,#f59e0b));color:#1c1003;font-weight:900;font-size:19px">Quiero el secreto definitivo · 9,99 €</a>
-      <p style="text-align:center;color:var(--gris);font-size:14px;margin-top:12px">🔒 Pago seguro con Bizum o tarjeta · Al momento, y también por correo · <a href="/guia" style="color:var(--gris)">Más detalles</a></p>
-    </div>
-  </div>
-</section>
-
-
 <section>
   <div class="envoltorio">
     <h2 class="titulo">Elige de qué lado <span>estás</span></h2>
@@ -193,23 +204,6 @@
         <li>Se ahorran horas de trabajo cada semana</li>
         <li>Consiguen respuestas que parecen de un profesional</li>
         <li>Llegan antes que los demás</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="envoltorio">
-    <div class="precio">
-      <span class="cinta">100 % gratis</span>
-      <div class="num" style="margin-top:18px;font-size:clamp(48px,9vw,80px)">0 €</div>
-      <p class="nota">Ni tarjeta ni letra pequeña. Solo tu correo.</p>
-      <ul>
-        <li>Los 13 secretos, listos para copiar y pegar</li>
-        <li>Botón de copiar en cada uno</li>
-        <li>Para ChatGPT, Claude, Gemini o la IA que uses</li>
-        <li>Acceso inmediato, ahora mismo</li>
-      </ul>
-      <a href="#apuntarme"><button class="cta" type="button" style="max-width:360px;width:100%">Quiero mis 13 secretos</button></a>
     </div>
   </div>
 </section>
@@ -241,15 +235,13 @@
 </section>
 
 <footer>
-  <div>© 2026 Secretos IA</div>
+  <div>© 2026 Secretos IA (marca de Drakarsia, S.L.) · Reus (Tarragona)</div>
   <div style="margin-top:8px"><a href="/aviso-legal.html">Aviso legal</a>·<a href="/privacidad.html">Privacidad</a></div>
-  <div style="margin-top:12px;max-width:640px;margin-left:auto;margin-right:auto">Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos.</div>
+  <div style="margin-top:12px;max-width:640px;margin-left:auto;margin-right:auto">Los resultados dependen de cada persona y de su trabajo. No prometemos ingresos concretos. El Estudio funciona con Claude; es un producto independiente, sin relación con Anthropic.</div>
 </footer>
-<div class="fijo"><a href="#apuntarme">🎁 Mis 13 secretos gratis</a></div>
+<div class="fijo"><a href="#productos">Ver los productos · desde 9,99 €</a></div>
 
 <script>
-  var v = document.getElementById('vid'), b = document.getElementById('sonido');
-  b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); } b.textContent = v.muted ? '🔊 Activar sonido' : '🔇 Quitar sonido'; });
   document.querySelectorAll('.formu').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
