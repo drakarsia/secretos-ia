@@ -66,6 +66,18 @@ function confirmar(email) {
   });
 }
 
+export function correoEnlace(email, us) {
+  const url = `${WEB}/${us ? 'estudio-eeuu' : 'estudio'}?utm_content=enlace`;
+  const pc = us ? 'tu computadora' : 'tu ordenador';
+  const precio = us ? '$19.99 por tiempo limitado. Después, $99.99.' : '19,99 € por tiempo limitado. Después, 99,99 €.';
+  return {
+    from: 'Secretos IA <hola@secretosia.com>', to: [email], reply_to: 'hola@secretosia.com',
+    subject: 'Tu enlace al Estudio de Vídeos con IA 🎬',
+    html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#111;max-width:560px"><p>¡Hola!</p><p>Aquí tienes el enlace que nos has pedido. Ábrelo en ${pc}:</p><p><a href="${url}" style="display:inline-block;background:#ffc02e;color:#1c1003;padding:15px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px">Abrir el Estudio</a></p><p>Cargas la carpeta en tu IA, le dices el tema y te hace el vídeo entero: guion, voz, dibujos, subtítulos y música. Funciona con Claude (plan Pro o superior) en Windows o Mac.</p><p>Cuesta ${precio}</p><p>¿Dudas? Contesta a este correo.</p><p>— Secretos IA</p><p style="font-size:12px;color:#666">Te lo mandamos porque lo has pedido en secretosia.com. No te hemos apuntado a ninguna lista. Secretos IA es una marca de Drakarsia, S.L. · Reus (Tarragona). Producto independiente, sin relación con Anthropic.</p></div>`,
+    text: `Aquí tienes el enlace que nos has pedido. Ábrelo en ${pc}: ${url}\n\nCuesta ${precio}\n\n¿Dudas? Contesta a este correo.\n\nSecretos IA`
+  };
+}
+
 function pagina(res, titulo, texto) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   return res.status(200).send(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} · Secretos IA</title></head>
@@ -99,6 +111,17 @@ export default async function handler(req, res) {
     const email = String(cuerpo.email || '').trim().toLowerCase().slice(0, 200);
     const origen = String(cuerpo.origen || 'directo').slice(0, 200);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ error: 'Correo no válido' });
+    // «Mándame el enlace para abrirlo en el ordenador»: un solo correo, sin apuntarlo a la lista. Uno por persona y día, 200 al día en total
+    if (cuerpo.enlace) {
+      const us = cuerpo.enlace === 'estudio-eeuu';
+      if (!us && cuerpo.enlace !== 'estudio') return res.status(400).json({ error: 'Enlace no válido' });
+      if (!(await kv(['SET', 'secretosia:enlace:' + crypto.createHash('sha256').update(email).digest('hex').slice(0, 32), '1', 'NX', 'EX', 86400]))) return res.status(200).json({ ok: true });
+      const cupo = 'secretosia:enlaces:' + new Date().toISOString().slice(0, 10);
+      const van = await kv(['INCR', cupo]); if (van === 1) await kv(['EXPIRE', cupo, 172800]);
+      if (van > 200) return res.status(429).json({ error: 'Prueba mañana' });
+      await enviar(correoEnlace(email, us));
+      return res.status(200).json({ ok: true });
+    }
     const nuevo = await kv(['SADD', LISTA, email]);
     if (nuevo) {
       await kv(['SREM', BAJAS, email]);
