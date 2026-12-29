@@ -269,6 +269,7 @@
 </div></dialog>
 <style>#vo button{font:inherit;font-size:17px;font-weight:800;text-align:left;padding:15px 16px;border:2px solid #8b7ca6;border-radius:12px;background:#fff;color:var(--tinta);cursor:pointer}#vo button:focus-visible{outline:3px solid #b98200}#vuelve [hidden]{display:none!important}</style>
 <script src="/medicion.js"></script>
+<script>(function(){var o=((location.search.match(/utm_content=(\w+)/)||[])[1]||(/[?&]volver=/.test(location.search)?'volvio':'')).slice(0,30);if(!o)return;document.querySelectorAll('a[href*="/api/pago?accion="]').forEach(function(a){if(!/&o=/.test(a.href))a.href+='&o='+o})})();/* de qué anuncio viene la compra: se guarda en el pago */</script>
 <script>
 medir('ViewContent', { value: 9.99, currency: 'USD', content_name: 'El Secreto de la IA', content_ids: ['guia'], content_type: 'product' });
 (function(){var b=document.getElementById('barra'),c=document.querySelector('.hero .cta'),f=document.querySelector('.final');
