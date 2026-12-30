@@ -306,5 +306,6 @@ document.querySelectorAll('dialog a[data-pagar]').forEach(function(a){if(a.id===
 b.textContent=ios?'Pagar con Apple Pay (abre Safari)':'Pagar con Google Pay (abre tu navegador)';b.type='button';b.style.cssText='display:block;width:100%;background:none;font-family:inherit;cursor:pointer;text-align:center;margin-top:16px;padding:13px;border-radius:12px;border:2px solid currentColor;font-weight:800;color:inherit;text-decoration:none;font-size:17px';
 b.addEventListener('click',function(e){e.stopPropagation();try{navigator.sendBeacon('/api/pasos?p=fuera&o='+encodeURIComponent((location.search.match(/utm_content=(\w+)/)||[])[1]||'')+(/estudio/.test(l)?'&m=estudio':''))}catch(x){}/* si la app no deja salir, se sigue con el pago normal: el botón nunca se queda muerto */setTimeout(function(){if(!document.hidden)location.href=a.href},ios?2500:1300);location.href=sale});a.insertAdjacentElement('afterend',b)})})();
 </script>
+<script src="/dentro.js" defer></script>
 </body>
 </html>

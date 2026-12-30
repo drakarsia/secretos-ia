@@ -1,7 +1,7 @@
 // Contador anónimo del recorrido de la página de venta: cuántas visitas llegan a cada punto y desde qué anuncio.
 // Solo suma números en la memoria (Upstash). No guarda IP, navegador, cookies ni nada de la persona, ni escribe en su móvil.
 // Los totales se leen en app.drakarsia.com/api/pago?accion=embudo (con clave).
-const PASOS = ['visita', 'indice', 'precio', 'caja', 'pagar', 'vuelve', 'fio', 'que', 'fallo', 'luego', 'gratis', 'video', 'descargar', 'fuera', 'capitulo', 'play', 'enlace'];
+const PASOS = ['visita', 'indice', 'precio', 'caja', 'pagar', 'vuelve', 'fio', 'que', 'fallo', 'luego', 'gratis', 'video', 'descargar', 'fuera', 'capitulo', 'play', 'enlace', 'dentro'];
 const ORIGENES = ['estudio_canal', 'eeuu_celular', 'eeuu_estudio', 'portada', 'estudio_dm', 'estudio_yt', 'estudio_anuncio', 'gracias', 'la_rueda', 'dos_vecinos', 'el_movil', 'sin_misterios', 'recordatorio', 'carrusel', 'regalo', 'correo', 'enlace'];
 
 export default async function handler(req, res) {

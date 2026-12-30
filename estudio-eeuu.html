@@ -110,4 +110,5 @@ b.addEventListener('click',function(e){e.stopPropagation();try{navigator.sendBea
 </script>
 <script>/* Enlace al ordenador: un solo correo, sin apuntar a nadie a la lista */
 document.querySelectorAll('[data-enlace]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button'),n=f.querySelector('p');if(!f.email.checkValidity()){n.textContent='Revisa el correo: parece que falta algo.';f.email.focus();return}b.disabled=true;b.textContent='Enviando…';fetch('/api/avisame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,enlace:'estudio-eeuu'})}).then(function(r){if(!r.ok)throw 0;try{navigator.sendBeacon('/api/pasos?m=estudio&p=enlace&o='+encodeURIComponent((location.search.match(/utm_content=(\w+)/)||[])[1]||''))}catch(x){}f.innerHTML='<label><b>¡Hecho!</b> Te lo hemos mandado. Ábrelo en la computadora.</label>'}).catch(function(){b.disabled=false;b.textContent='Mandarme el enlace';n.textContent='No ha salido. Prueba otra vez en un momento.'})})});</script>
+<script src="/dentro.js" defer></script>
 </body></html>
