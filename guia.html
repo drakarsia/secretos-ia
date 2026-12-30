@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 29-dic: TODOS ven qué negocio es (antes solo «Sin misterios»): con el secreto tapado, 40 tocaron «Pagar» y nadie compró. Para volver atrás, poner la clase solo con utm_content=sin_misterios -->
-<script>document.documentElement.className='sinmis'+(/utm_content=(el_movil|eeuu_celular)/.test(location.search)?' vmovil':'')</script>
+<script>document.documentElement.className='sinmis'+(/utm_content=(el_movil|eeuu_celular|la_promesa)/.test(location.search)?' vmovil':'')</script>
 <style>html:not(.sinmis) .solo-claro{display:none!important}.sinmis .solo-claro{display:block}.sinmis .solo-marcos,.sinmis .solo-vecinos,.sinmis .no-claro{display:none!important}.sinmis b.solo-claro,.sinmis li.solo-claro{display:revert}</style>
 <style>
   @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
@@ -134,7 +134,7 @@
   <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
   <div class="texto">
     <h1 class="solo-marcos">Tu móvil ya hace ganar dinero a otros. <em>Que lo gane para ti.</em></h1>
-    <p class="previa">Tu móvil ya hace ganar dinero a otros. Que lo gane para ti:</p>
+    <p class="previa">Tu móvil ya hace ganar dinero a otros. Que lo gane para ti:</p><script>if(/utm_content=la_promesa/.test(location.search))document.querySelector('.previa').innerHTML='El año pasado también dijiste que montabas algo tuyo.<br>Este año, sí.'</script>
     <h1 class="solo-claro">Monta recepcionistas con IA. <em>Y cobra cada mes.</em></h1>
     <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
     <p class="sub solo-claro">Muchos negocios pierden clientes por no coger el teléfono. Tú les pones una IA que contesta y da la cita. Lo montas en un día, desde casa.</p>
