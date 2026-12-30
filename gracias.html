@@ -61,6 +61,7 @@
   <p class="seguro" id="nota">Si el botón no funciona, espera un minuto y vuelve a intentarlo, o escríbenos a hola@secretosia.com.</p>
 </div>
 <a id="cruce" href="/estudio?utm_content=gracias" style="display:none;gap:18px;align-items:center;background:#7c3aed;border:3px solid #ffc02e;border-radius:20px;padding:18px;margin:0 0 26px;color:#fff;text-decoration:none"><img src="/img/estudio/carpeta2.webp" alt="" width="110" height="90" style="flex:none"><span><b style="display:block;font-size:21px;line-height:1.15">¿Y quién te hace los vídeos?</b><span style="display:block;margin:6px 0">Tu IA. Con esta carpeta escribe, dibuja, pone la voz y monta.</span><b style="color:#ffc02e">Ver el Estudio de Vídeos con IA →</b></span></a>
+<a id="cruce-guia" href="/guia?utm_content=gracias" style="display:none;background:#7c3aed;border:3px solid #ffc02e;border-radius:20px;padding:18px;margin:0 0 26px;color:#fff;text-decoration:none"><b style="display:block;font-size:21px;line-height:1.15">¿Y si montas un negocio con tu IA?</b><span style="display:block;margin:6px 0">Recepcionistas con IA para negocios, con cuota cada mes. Paso a paso.</span><b style="color:#ffc02e">Ver la guía →</b></a>
 <p class="sub" style="font-size:16px">Mientras, tienes los <a href="/regalo" style="color:var(--oro)">13 secretos gratis</a> para empezar ya. Y síguenos en Instagram y YouTube como <b>@secretosia.oficial</b>: cada día un secreto nuevo.</p>
 <script src="/medicion.js"></script>
 <script>
@@ -71,6 +72,8 @@
   if (s) b.href = 'https://app.drakarsia.com/api/pago?accion=descarga&s=' + encodeURIComponent(s);
   if (s) fetch('https://app.drakarsia.com/api/pago?accion=estado&s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.pagado) return;
+    if (est && d.guia) { var g = document.createElement('a'); g.className = 'comprar'; g.style.marginTop = '12px'; g.textContent = 'Abrir mi guía'; g.href = b.href + '&q=guia'; b.after(g); }
+    else if (est && d.moneda !== 'USD') document.getElementById('cruce-guia').style.display = 'block';
     if (d.moneda === 'USD') document.getElementById('cruce').href = '/estudio-eeuu?utm_content=gracias';
     try { if (localStorage.getItem('compra-' + s)) return; localStorage.setItem('compra-' + s, '1'); } catch (e) {}
     medir('Purchase', { value: d.importe, currency: d.moneda || 'EUR', content_name: d.producto === 'estudio_secretos' ? 'Estudio de Vídeos con IA' : 'El Secreto de la IA', content_ids: [d.producto === 'estudio_secretos' ? 'estudio' : 'guia'], content_type: 'product' }, s);
