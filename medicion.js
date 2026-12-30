@@ -37,7 +37,7 @@
   function iniciar() { var v = leer(); if (v === 'si') cargar(); else if (v !== 'no') alBajar(); }
   // En las páginas de venta el aviso sale al bajar o a los 10 s: en la primera pantalla tapaba el botón de comprar (nada de Meta se carga antes de aceptar)
   function alBajar() {
-    if (!document.querySelector('.hero .cta')) return aviso();
+    if (!document.querySelector('.hero .cta, #ini')) return aviso();
     var h = false; function ya() { if (h) return; h = true; window.removeEventListener('scroll', mira); aviso(); }
     function mira() { if (window.scrollY > 260) ya(); }
     window.addEventListener('scroll', mira, { passive: true }); setTimeout(ya, 10000);
