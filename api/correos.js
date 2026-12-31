@@ -72,12 +72,12 @@ export const SERIE_D = [
       + P('Son borradores: quien revisa y firma eres tú.')
   },
   {
-    dias: 7, asunto: '24,99 € y te quitas esto de encima',
+    dias: 7, asunto: '19,90 € y te quitas esto de encima',
     titular: 'Una vez pagada, <span style="color:#fbbf24">es para todo el despacho.</span>',
     cuerpo: () => P('Lo que te llevas:')
       + '<p style="font-size:17px;line-height:1.9;margin:0 0 16px">✓ 50 habilidades para ChatGPT, Gemini y Claude<br>✓ El Excel «Quién me falta»<br>✓ La guía de inicio, con protección de datos<br>✓ Factura con tu NIF</p>'
-      + P('Cuesta <b>24,99&nbsp;€</b> por tiempo limitado. Después, 49,99&nbsp;€. Un solo pago, sin cuotas.')
-      + BOTON('La quiero · 24,99&nbsp;€', desp(3))
+      + P('Cuesta <b>19,90&nbsp;€</b> por tiempo limitado. Después, 49,99&nbsp;€. Un solo pago, sin cuotas.')
+      + BOTON('La quiero · 19,90&nbsp;€', desp(3))
       + P('¿Dudas? Contesta a este correo.')
   }
 ];
