@@ -50,11 +50,43 @@ export const SERIE = [
   }
 ];
 
+// Quien pidió las 3 habilidades en /gestorias recibe SU serie, no la de la guía
+const desp = (n) => `${WEB}/gestorias?utm_content=despacho_correo&n=${n}#precio`;
+export const SERIE_D = [
+  {
+    dias: 2, asunto: '¿Quién te falta por entregar?',
+    titular: '¿Quién te falta <span style="color:#fbbf24">por entregar?</span>',
+    cuerpo: () => P('Enero va de eso: treinta clientes, treinta versiones de «te lo mando mañana».')
+      + P('Prueba esto con tu IA. Escribe la lista tal como la tengas en la cabeza, con códigos en vez de nombres:')
+      + '<div style="background:#14110c;border:1px solid #57461a;border-radius:12px;padding:18px;margin:0 0 18px;font-size:16px;line-height:1.55;color:#fde68a">Cliente 1: mandó ventas, faltan compras, avisado lunes. Cliente 2: nada, dos avisos. Cliente 3: todo menos el alquiler. Ordénamelos por urgencia en una tabla: qué falta, cuántos avisos y qué hago hoy. Lo que no sepas, ponlo como «sin dato».</div>'
+      + P('En Despacho IA esto ya viene hecho: la habilidad «La lista de lo que falta» y el Excel «Quién me falta».')
+      + BOTON('Ver las 50 habilidades', desp(1))
+  },
+  {
+    dias: 4, asunto: 'El 303, el 390 y el euro que no cuadra',
+    titular: 'El euro que no cuadra <span style="color:#fbbf24">siempre sale a última hora.</span>',
+    cuerpo: () => P('Los cuatro 303 por un lado. El 390 por otro. Y una diferencia que nadie sabe de dónde sale.')
+      + P('Lo que gasta la tarde no es la resta: es buscar la factura. Por eso la habilidad del 390 te enseña la operación y te dice por dónde mirar primero.')
+      + P('Las otras de enero hacen lo mismo con el 111 y el 190, el 115 y el 180, el 130 y el 347.')
+      + BOTON('Quiero las de enero', desp(2))
+      + P('Son borradores: quien revisa y firma eres tú.')
+  },
+  {
+    dias: 7, asunto: '24,99 € y te quitas esto de encima',
+    titular: 'Una vez pagada, <span style="color:#fbbf24">es para todo el despacho.</span>',
+    cuerpo: () => P('Lo que te llevas:')
+      + '<p style="font-size:17px;line-height:1.9;margin:0 0 16px">✓ 50 habilidades para ChatGPT, Gemini y Claude<br>✓ El Excel «Quién me falta»<br>✓ La guía de inicio, con protección de datos<br>✓ Factura con tu NIF</p>'
+      + P('Cuesta <b>24,99&nbsp;€</b> por tiempo limitado. Después, 49,99&nbsp;€. Un solo pago, sin cuotas.')
+      + BOTON('La quiero · 24,99&nbsp;€', desp(3))
+      + P('¿Dudas? Contesta a este correo.')
+  }
+];
+
 // Quien se apuntó en la página de EE. UU. recibe su página y sus precios en dólares
 const enDolares = (h) => h.replace(/\/guia\?/g, '/eeuu?').replace(/(\d+),(\d\d)&nbsp;€/g, '$$$1.$2').replace(/(\d+)&nbsp;€/g, '$$$1').replace('PayPal, Bizum o tarjeta', 'PayPal o tarjeta');
 
-export function montar(n, email, us) {
-  const c = SERIE[n - 1];
+export function montar(n, email, us, despacho) {
+  const c = (despacho ? SERIE_D : SERIE)[n - 1];
   const baja = `${WEB}/api/avisame?baja=${encodeURIComponent(email)}&f=${firma(email)}`;
   const cuerpo = us ? enDolares(c.cuerpo()) : c.cuerpo();
   const html = `<!DOCTYPE html><html lang="es"><body style="margin:0;background:#07060a;font-family:Segoe UI,Arial,sans-serif;color:#e7e5e4">
@@ -63,7 +95,7 @@ export function montar(n, email, us) {
   <h1 style="font-size:29px;line-height:1.18;margin:22px 0 18px;color:#ffffff">${c.titular}</h1>
   ${cuerpo}
   <p style="font-size:17px;line-height:1.6;margin:0 0 28px"><b>Secretos IA</b></p>
-  <p style="font-size:12px;line-height:1.5;color:#a8a29e;border-top:1px solid #292524;padding-top:16px;margin:0">Publicidad de Secretos IA, marca de Drakarsia, S.L. · Reus (Tarragona). Te escribimos porque pediste los 13 secretos en <a href="${WEB}" style="color:#a8a29e">secretosia.com</a>. <a href="${baja}" style="color:#a8a29e">Date de baja aquí</a> con un clic.</p>
+  <p style="font-size:12px;line-height:1.5;color:#a8a29e;border-top:1px solid #292524;padding-top:16px;margin:0">Publicidad de Secretos IA, marca de Drakarsia, S.L. · Reus (Tarragona). Te escribimos porque pediste ${despacho ? 'las 3 habilidades para gestorías' : 'los 13 secretos'} en <a href="${WEB}" style="color:#a8a29e">secretosia.com</a>. <a href="${baja}" style="color:#a8a29e">Date de baja aquí</a> con un clic.</p>
 </div></body></html>`;
   const limpio = (h) => h.replace(/<a href="([^"]+)"[^>]*>([^<]*)<\/a>/g, '$2: $1').replace(/&nbsp;/g, ' ').replace(/<br>/g, '\n').replace(/<\/(p|div|h1)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
   return {
@@ -94,14 +126,14 @@ export default async function handler(req, res) {
     const ahora = Date.now();
     for (let i = 0; i < planas.length && enviados < 40; i += 2) {
       const email = planas[i];
-      let alta, us; try { const d = JSON.parse(planas[i + 1]); alta = Date.parse(d.fecha); us = /^eeuu/.test(d.origen || ''); } catch { continue; }
+      let alta, us, despacho; try { const d = JSON.parse(planas[i + 1]); alta = Date.parse(d.fecha); us = /^eeuu/.test(d.origen || ''); despacho = /^despacho/.test(d.origen || ''); } catch { continue; }
       if (!(alta >= Date.parse(INICIO))) continue;
       const [ultimo, cuando] = String((await kv(['HGET', HECHOS, email])) || '0|0').split('|').map(Number);
       const n = toca(alta, ultimo, cuando, ahora);
       if (!n) continue;
-      if (!(await kv(['SISMEMBER', LISTA, email])) || (await kv(['SISMEMBER', BAJAS, email])) || (await kv(['SISMEMBER', 'guia:compradores', huella(email)]))) continue;
+      if (!(await kv(['SISMEMBER', LISTA, email])) || (await kv(['SISMEMBER', BAJAS, email])) || (await kv(['SISMEMBER', despacho ? 'despacho:compradores' : 'guia:compradores', huella(email)]))) continue;
       await kv(['HSET', HECHOS, email, `${n}|${ahora}`]); // antes de mandar: mejor perder un correo que repetirlo
-      await enviar(montar(n, email, us));
+      await enviar(montar(n, email, us, despacho));
       enviados += 1;
     }
   } catch (e) { console.error('serie', e); return res.status(500).json({ error: 'fallo' }); }

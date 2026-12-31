@@ -40,7 +40,7 @@ function avisarInterno(email, origen, total) {
     from: 'Secretos IA <avisos@drakarsia.com>',
     to: [process.env.AVISOS_A || 'hola@drakarsia.com'],
     subject: `Secretos IA · nuevo en la lista (${total}): ${email}`,
-    text: `Se ha apuntado en secretosia.com (13 secretos gratis):\n\nCorreo: ${email}\nOrigen: ${origen}\nTotal en la lista: ${total}\n\nNo hay que hacer nada: ya le ha llegado su correo con el enlace a los 13 secretos.`,
+    text: `Se ha apuntado en secretosia.com (${/^despacho/.test(origen) ? '3 habilidades para gestorías' : '13 secretos gratis'}):\n\nCorreo: ${email}\nOrigen: ${origen}\nTotal en la lista: ${total}\n\nNo hay que hacer nada: ya le ha llegado su correo con el enlace.`,
   });
 }
 
@@ -62,6 +62,19 @@ function confirmar(email) {
     to: [email],
     subject: 'Tus 13 secretos de la IA 🎁',
     html, text,
+    headers: { 'List-Unsubscribe': `<${baja}>` },
+  });
+}
+
+// Las 3 habilidades gratis de /gestorias
+function confirmarDespacho(email) {
+  const baja = `${WEB}/api/avisame?baja=${encodeURIComponent(email)}&f=${firma(email)}`;
+  const P = (t) => `<p style="font-size:17px;line-height:1.6;margin:0 0 16px">${t}</p>`;
+  return enviar({
+    from: 'Secretos IA <hola@secretosia.com>', to: [email], reply_to: 'hola@secretosia.com',
+    subject: 'Tus 3 habilidades para el despacho',
+    html: `<!DOCTYPE html><html lang="es"><body style="margin:0;background:#fbf6ea;font-family:Segoe UI,Arial,sans-serif;color:#14231f"><div style="max-width:560px;margin:0 auto;padding:36px 24px"><div style="font-size:14px;font-weight:800;color:#0c3b36">SECRETOS IA · DESPACHO IA</div><h1 style="font-size:28px;line-height:1.18;margin:20px 0 16px;color:#0c3b36">Pruébalas con un caso de hoy.</h1>${P('Aquí tienes las tres: cuadrar el 303 con el 390, reclamar los papeles al que no entrega y contestar al «¿por qué pago tanto?».')}<p style="text-align:center;margin:26px 0"><a href="${WEB}/gestorias-gratis" style="display:inline-block;background:#ffc02e;color:#1c1503;font-weight:900;font-size:18px;text-decoration:none;padding:16px 28px;border-radius:12px">Abrir mis 3 habilidades</a></p>${P('Copias una, la pegas en ChatGPT, Gemini o Claude y le das tus notas. Cada una lleva un ejemplo inventado para probarla en dos minutos.')}${P('Si alguna no te da lo que esperabas, contesta a este correo y cuéntanos qué te ha devuelto.')}${P('<b>Secretos IA</b>')}<p style="font-size:12px;line-height:1.5;color:#53655f;border-top:1px solid #ddd5c1;padding-top:16px;margin:0">Te escribimos porque has pedido las 3 habilidades en secretosia.com. Secretos IA es una marca de Drakarsia, S.L. · Reus (Tarragona). <a href="${baja}" style="color:#53655f">Date de baja aquí</a> con un clic.</p></div></body></html>`,
+    text: `Tus 3 habilidades para el despacho: ${WEB}/gestorias-gratis\n\nCopias una, la pegas en ChatGPT, Gemini o Claude y le das tus notas. Cada una lleva un ejemplo inventado.\n\nSecretos IA, marca de Drakarsia, S.L. Para darte de baja: ${baja}`,
     headers: { 'List-Unsubscribe': `<${baja}>` },
   });
 }
@@ -122,12 +135,17 @@ export default async function handler(req, res) {
       await enviar(correoEnlace(email, us));
       return res.status(200).json({ ok: true });
     }
+    const despacho = /^despacho/.test(origen);
     const nuevo = await kv(['SADD', LISTA, email]);
+    if (!nuevo && despacho) { // ya estaba en la lista por otra cosa: se le mandan igual, una vez al día
+      const llave = 'secretosia:muestra:' + crypto.createHash('sha256').update(email).digest('hex').slice(0, 32);
+      if (await kv(['SET', llave, '1', 'NX', 'EX', 86400])) await confirmarDespacho(email);
+    }
     if (nuevo) {
       await kv(['SREM', BAJAS, email]);
       await kv(['HSET', DATOS, email, JSON.stringify({ fecha: new Date().toISOString(), origen })]);
       const total = await kv(['SCARD', LISTA]);
-      await Promise.all([confirmar(email), avisarInterno(email, origen, total)]);
+      await Promise.all([despacho ? confirmarDespacho(email) : confirmar(email), avisarInterno(email, origen, total)]);
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
