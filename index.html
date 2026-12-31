@@ -113,6 +113,7 @@
   .prod.morado { background: #6d28d9; border-color: #ffc02e; }
   .prod.morado .foto { background: #7c3aed; }
   .prod.morado p, .prod.morado .pre span { color: #f3e8ff; }
+  @media (min-width: 1000px) { .prods { grid-template-columns: repeat(3,1fr); } }
   .pagos { text-align: center; color: #d6d3d1; font-size: 15px; margin: 18px 0 0; }
   .gratis { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin-top: 40px; border: 1px solid rgba(251,191,36,.35); border-radius: 24px; padding: 28px; background: rgba(255,255,255,.03); }
   .gratis h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.12; font-weight: 900; margin-bottom: 8px; }
@@ -146,6 +147,15 @@
         <p>El Estudio de Vídeos: cargas una carpeta en tu IA y ella pone el guion, la voz, los dibujos y la música.</p>
         <span class="pre"><b>19,99 €</b><span>por tiempo limitado · después, 99,99 €</span></span>
         <span class="ir">Quiero mi estudio</span>
+      </span>
+    </a>
+    <a class="prod" href="/gestorias?utm_content=portada">
+      <span class="foto" style="background-image:url(/img/despacho/agobio.webp);background-position:center 40%"></span>
+      <span class="txt">
+        <h2>¿Trabajas en una gestoría? 50 tareas que ya hace tu IA</h2>
+        <p>Despacho IA: 50 habilidades listas para ChatGPT, Claude o Gemini. Reclamar papeles, contestar a clientes, repasar requerimientos.</p>
+        <span class="pre"><b>24,99 €</b><span>por tiempo limitado · después, 49,99 €</span></span>
+        <span class="ir">Quiero mi despacho</span>
       </span>
     </a>
   </div>
