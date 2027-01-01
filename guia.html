@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
 <link rel="preload" href="/img/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 29-dic: TODOS ven qué negocio es (antes solo «Sin misterios»): con el secreto tapado, 40 tocaron «Pagar» y nadie compró. Para volver atrás, poner la clase solo con utm_content=sin_misterios -->
-<script>document.documentElement.className='sinmis'+(/utm_content=(el_movil|eeuu_celular|la_promesa)/.test(location.search)?' vmovil':'')</script>
+<script>document.documentElement.className='sinmis'+(/utm_content=(el_movil|eeuu_celular|la_promesa|paracaidas)/.test(location.search)?' vmovil':'')</script>
 <style>html:not(.sinmis) .solo-claro{display:none!important}.sinmis .solo-claro{display:block}.sinmis .solo-marcos,.sinmis .solo-vecinos,.sinmis .no-claro{display:none!important}.sinmis b.solo-claro,.sinmis li.solo-claro{display:revert}</style>
 <style>
   @font-face { font-family:"Archivo Black"; src:url(/img/archivo-black.woff2) format("woff2"); font-display:swap; }
@@ -117,6 +117,7 @@
   .pago { max-height:calc(100dvh - 24px); overflow:auto; }
   .gratis { border-top:1.5px solid rgba(27,16,48,.16); margin-top:26px; padding-top:18px; } .gratis > p:not(.nota) { font-size:16px; line-height:1.4; color:#43365a; margin:0 0 12px; } .gratis button { width:100%; margin:10px 0 8px; padding:15px; font:inherit; font-weight:900; font-size:17px; border:2px solid var(--tinta); border-radius:12px; background:#fff; color:var(--tinta); cursor:pointer; } .gratis button:focus-visible { outline:3px solid #b98200; }
   .sinmis .hero .img { height:clamp(150px,29vh,360px); object-position:50% 22%; } .sinmis h1 { font-size:clamp(31px,9vw,52px); } .sinmis .hero .texto { margin-top:-34px; }
+  .sigue { margin:4px 0 20px; } .sigue summary { cursor:pointer; font-weight:800; font-size:18px; padding:14px 16px; border:2px solid currentColor; border-radius:14px; text-align:center; list-style:none; } .sigue summary::-webkit-details-marker { display:none; } .sigue summary::after { content:" ↓"; } .sigue[open] summary { display:none; }
   .previa { display:none; font-weight:800; font-size:17px; color:var(--oro); margin-bottom:8px; } .vmovil .previa { display:block; } .vmovil .hero .texto { margin-top:-8px; }
   .cap { background:#fff; color:var(--tinta); border-radius:22px; padding:28px 20px 24px; margin-top:22px; } .cap .et { display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; background:#ede4ff; color:#5b21b6; border-radius:99px; padding:6px 13px; margin-bottom:14px; }
   .cap h3 { font-family:"Archivo Black","Arial Black",sans-serif; font-weight:400; font-size:25px; line-height:1.12; letter-spacing:-.02em; margin:24px 0 10px; } .cap .et + h3 { margin-top:0; } .cap p { font-size:17.5px; line-height:1.55; color:#372a50; } .cap p b { color:var(--tinta); }
@@ -134,7 +135,7 @@
   <img class="img solo-vecinos" src="/img/vecinos.webp" width="900" height="736" loading="lazy" alt="Dos ventanas en la misma noche: en una, un hombre aburrido con el móvil; en la otra, una mujer ilusionada">
   <div class="texto">
     <h1 class="solo-marcos">Tu móvil ya hace ganar dinero a otros. <em>Que lo gane para ti.</em></h1>
-    <p class="previa">Tu móvil ya hace ganar dinero a otros. Que lo gane para ti:</p><script>if(/utm_content=la_promesa/.test(location.search))document.querySelector('.previa').innerHTML='El año pasado también dijiste que montabas algo tuyo.<br>Este año, sí.'</script>
+    <p class="previa">Tu móvil ya hace ganar dinero a otros. Que lo gane para ti:</p><script>if(/utm_content=la_promesa/.test(location.search))document.querySelector('.previa').innerHTML='El año pasado también dijiste que montabas algo tuyo.<br>Este año, sí.';if(/utm_content=paracaidas/.test(location.search))document.querySelector('.previa').innerHTML='No dejes tu trabajo. Móntate un paracaídas. 🪂<br><a href="#capitulo" style="color:#fff">Lee gratis el capítulo 1 ↓</a>'</script>
     <h1 class="solo-claro">Monta recepcionistas con IA. <em>Y cobra cada mes.</em></h1>
     <h1 class="solo-vecinos">Esta noche lo lees. <em>Mañana empiezas.</em></h1>
     <p class="sub solo-claro">Muchos negocios pierden clientes por no coger el teléfono. Tú les pones una IA que contesta y da la cita. Lo montas en un día, desde casa.</p>
@@ -180,7 +181,7 @@
 
   <section class="w" id="capitulo">
     <h2>Empieza a leerlo ahora. <em>Gratis.</em></h2>
-    <p>Lo mejor del capítulo 1. Si no te convence, no pagues nada.</p>
+    <p>El capítulo 1, entero. Si no te convence, no pagues nada.</p>
     <div class="cap"><span class="et">CAPÍTULO 1</span>
       <h3>El teléfono que nadie coge</h3>
       <p>Piensa en la peluquera con las manos llenas de tinte. El dentista en mitad de un empaste. El mecánico debajo de un coche. <b>Suena el teléfono y no pueden cogerlo.</b></p>
@@ -190,6 +191,20 @@
       <table><tr><td>Llamadas sin contestar a la semana</td><td>10</td></tr><tr><td>La mitad quería cita</td><td>5 citas</td></tr><tr><td>Precio medio de una cita</td><td>35&nbsp;€</td></tr><tr><td>Lo que pierde al mes</td><td>700&nbsp;€</td></tr></table>
       <p class="cita">«Si tu recepcionista te recupera dos citas al mes, ya está pagada.»</p>
       <p>Los dueños no tienen tiempo ni ganas de montarlo. Necesitan a alguien que se lo deje funcionando y se lo mantenga. <b>Ese alguien vas a ser tú.</b></p>
+      <details class="sigue"><summary>Seguir leyendo el capítulo 1</summary>
+        <h3>No son una ni dos</h3>
+        <p>En un negocio con mucho trabajo se quedan sin contestar muchas llamadas cada semana. Por la noche, en festivos y en vacaciones, todas. Cada llamada perdida es dinero que se va a la competencia.</p>
+        <h3>La solución: una recepcionista que no se cansa</h3>
+        <p>Hasta ahora, la única solución era contratar a una persona para coger el teléfono: un sueldo, horarios, bajas y vacaciones. Imposible para un negocio pequeño.</p>
+        <p><b>Hoy puedes montar una recepcionista que habla como una persona</b>, entiende lo que le dicen, resuelve dudas y da citas en la agenda del negocio. Por una fracción de lo que cuesta un empleado, a cualquier hora, y atendiendo varias llamadas a la vez.</p>
+        <h3>Quién es tu cliente</h3>
+        <p>Cualquier negocio que <b>reciba llamadas y dé citas</b>: peluquerías y barberías, estética y uñas, clínicas dentales, fisioterapia, talleres, veterinarios, restaurantes, psicólogos, gimnasios, podólogos, ópticas, inmobiliarias, reformas, tatuajes… Hay cientos en cada ciudad.</p>
+        <h3>Por qué es buen negocio para ti</h3>
+        <p><b>Cobras cada mes.</b> No vendes una vez: cada cliente nuevo se suma a los anteriores.</p>
+        <p><b>Desde casa.</b> Sin local, sin stock y sin empleados. Un ordenador, tu móvil y la guía.</p>
+        <p><b>Casi sin inversión.</b> Las herramientas cuestan unos pocos euros al mes.</p>
+        <p><b>Llegas pronto.</b> Muchísimos negocios todavía no lo tienen.</p>
+      </details>
       <a class="cta" href="https://app.drakarsia.com/api/pago?accion=guia">Quiero los otros 13 capítulos · 9,99&nbsp;€</a>
     </div>
     <div class="duda"><form class="gratis" data-gratis="capitulo" novalidate><label class="t" for="g1">¿Aún no lo ves claro?</label><p>Pruébanos gratis. Te mandamos <b>13 secretos de la IA</b> para copiar y pegar en ChatGPT o en la IA que uses.</p><input type="email" id="g1" name="email" autocomplete="email" inputmode="email" placeholder="Tu correo" required><button type="submit">Mándamelos gratis</button><p class="nota" role="status">También te llegarán avisos de Secretos IA. Te das de baja con un clic. <a href="/privacidad.html">Privacidad</a></p></form></div>
