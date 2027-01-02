@@ -1,4 +1,38 @@
 {
+ "equipo": {
+  "palabra": "EQUIPO",
+  "emoji": "👥",
+  "titulo": "5 empleados gratis",
+  "sub": "5 textos para que tu IA venda, cobre y haga cuentas por ti.",
+  "nota": "No pegues datos personales de tus clientes y revisa siempre antes de enviar.",
+  "textos": [
+   [
+    "Rafa contesta al «es caro»",
+    "Un cliente me ha dicho: «[lo que te ha dicho]». Vendo [qué vendes] a [precio]. Dame 3 respuestas cortas de WhatsApp: una si es dinero, otra si duda y otra si compara. Sin bajar el precio.",
+    "Manda la que suene más a ti."
+   ],
+   [
+    "Inés reclama lo que te deben",
+    "Me deben [importe] desde el [fecha]. Es un cliente [nuevo o de siempre]. Escríbeme 3 mensajes: recordatorio amable, aviso claro y último aviso. Dime qué día mando cada uno.",
+    "El primero, hoy."
+   ],
+   [
+    "Leo te hace el anuncio",
+    "Vendo [qué vendes] a [quién]. Su problema es [problema]. Dame 5 primeras frases que paren el dedo y termina el anuncio con la mejor. Sin palabras de folleto.",
+    "La primera frase lo decide casi todo."
+   ],
+   [
+    "Gael hace la cuenta",
+    "Vendo [producto] a [precio]. Me cuesta [material] y tardo [tiempo]. Quiero cobrar [€] la hora. ¿Gano o pierdo? Enséñame la cuenta y dame 3 precios.",
+    "Igual te llevas un susto. Mejor hoy que en marzo."
+   ],
+   [
+    "Lola calma al enfadado",
+    "Un cliente está enfadado porque [qué ha pasado]. Puedo ofrecerle [solución]. Escríbeme una respuesta corta, sin excusas y sin discutir.",
+    "Espera diez minutos antes de enviarla."
+   ]
+  ]
+ },
  "chef": {
   "palabra": "CHEF",
   "emoji": "🍳",

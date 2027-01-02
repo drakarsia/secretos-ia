@@ -42,7 +42,7 @@ footer{text-align:center;color:#a8a29e;font-size:13px;padding:34px 0}footer a{co
     <a class="boton" id="ir" href="/guia">Ver la guía</a>
   </section>
   <div class="otros"><strong>Más kits gratis</strong><div id="otros"></div></div>
-  <footer>© 2026 Secretos IA<br><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a></footer>
+  <footer>© 2027 Secretos IA<br><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a></footer>
 </main>
 <script src="/medicion.js"></script>
 <script>
@@ -53,6 +53,7 @@ footer{text-align:center;color:#a8a29e;font-size:13px;padding:34px 0}footer a{co
     document.title = kit.titulo + ' · Secretos IA';
     $('tit').textContent = kit.titulo + ' ' + kit.emoji; $('sub').textContent = kit.sub + ' Cambia lo que está entre corchetes y pégalo en la IA que uses.';
     $('ir').href = '/guia?utm_source=kit&utm_campaign=' + k;
+    if (k === 'equipo') { var g = document.querySelector('.guia'); g.querySelector('img').src = '/img/equipo/equipo.webp'; g.querySelector('img').alt = 'Los doce empleados de IA'; g.querySelector('h3').textContent = 'Estos son 5. El equipo entero son 12.'; g.querySelector('p').textContent = '48 tareas ya escritas para tu negocio. 19,90 € en un solo pago por tiempo limitado; después, 49,99 €. 7 días de garantía.'; $('ir').textContent = 'Conocer a los 12'; $('ir').href = '/equipo?utm_source=kit&utm_content=equipo_ig'; }
     if (kit.nota) { $('nota').hidden = false; $('nota').textContent = kit.nota; }
     kit.textos.forEach(function (x) {
       var s = document.createElement('section'); s.className = 't'; s.innerHTML = '<h2></h2><div class="p"></div><button type="button">Copiar</button><p class="c"></p>';
