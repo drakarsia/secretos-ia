@@ -74,6 +74,7 @@
   if (s) b.href = 'https://app.drakarsia.com/api/pago?accion=descarga&s=' + encodeURIComponent(s);
   if (s) fetch('https://app.drakarsia.com/api/pago?accion=estado&s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.pagado) return;
+    if (d.extra) { var x = document.createElement('a'); x.className = 'comprar'; x.style.marginTop = '12px'; x.textContent = d.extra === 'equipo' ? 'Descargar tu equipo de IA' : 'Descargar el Estudio de Vídeos'; x.href = b.href + '&q=' + d.extra; b.after(x); if (d.extra === 'estudio') document.getElementById('cruce').style.display = 'none'; }
     if (est && d.guia) { var g = document.createElement('a'); g.className = 'comprar'; g.style.marginTop = '12px'; g.textContent = 'Abrir mi guía'; g.href = b.href + '&q=guia'; b.after(g); }
     else if (est && d.moneda !== 'USD') document.getElementById('cruce-guia').style.display = 'block';
     if (d.moneda === 'USD') document.getElementById('cruce').href = '/estudio-eeuu?utm_content=gracias';
