@@ -66,7 +66,8 @@
 <script src="/medicion.js"></script>
 <script>
   var s = new URLSearchParams(location.search).get('s');
-  var b = document.getElementById('descargar'), est = /[?&]p=estudio/.test(location.search), desp = /[?&]p=despacho/.test(location.search);
+  var b = document.getElementById('descargar'), est = /[?&]p=estudio/.test(location.search), desp = /[?&]p=despacho/.test(location.search), equi = /[?&]p=equipo/.test(location.search);
+  if (equi) { document.title = '¡Gracias! Tu equipo de IA · Secretos IA'; document.querySelector('.sub').textContent = 'Tus 12 empleados están listos. También te los hemos mandado por correo (revisa la carpeta de spam si no lo ves). Descárgalos en el ordenador y abre primero «EMPIEZA AQUÍ».'; document.querySelector('h1 span').textContent = 'Ya tienes equipo'; document.querySelector('h1').lastChild.textContent = ' 👥'; b.textContent = 'Descargar mi equipo'; }
   if (s && !est) document.getElementById('cruce').style.display = 'flex';
   if (desp) { document.title = '¡Gracias! Tu Despacho IA · Secretos IA'; document.querySelector('.sub').textContent = 'Tus 50 habilidades están listas. También te las hemos mandado por correo (revisa la carpeta de spam si no lo ves). Descárgalas en el ordenador y abre primero «EMPIEZA AQUÍ».'; document.querySelector('h1 span').textContent = 'Ya tienes tu despacho'; document.querySelector('h1').lastChild.textContent = ' 🗂️'; b.textContent = 'Descargar mis 50 habilidades'; }
   if (est) { document.title = '¡Gracias! Tu estudio · Secretos IA'; document.querySelector('.sub').textContent = 'Tu Estudio de Vídeos con IA está listo. También te lo hemos mandado por correo (revisa la carpeta de spam si no lo ves).'; document.querySelector('h1 span').textContent = 'Ya tienes tu estudio'; document.querySelector('h1').lastChild.textContent = ' 🎬'; b.textContent = 'Descargar mi estudio'; document.getElementById('pe').style.display = 'block'; }
@@ -77,7 +78,7 @@
     else if (est && d.moneda !== 'USD') document.getElementById('cruce-guia').style.display = 'block';
     if (d.moneda === 'USD') document.getElementById('cruce').href = '/estudio-eeuu?utm_content=gracias';
     try { if (localStorage.getItem('compra-' + s)) return; localStorage.setItem('compra-' + s, '1'); } catch (e) {}
-    medir('Purchase', { value: d.importe, currency: d.moneda || 'EUR', content_name: d.producto === 'despacho_ia' ? 'Despacho IA' : d.producto === 'estudio_secretos' ? 'Estudio de Vídeos con IA' : 'El Secreto de la IA', content_ids: [d.producto === 'despacho_ia' ? 'despacho' : d.producto === 'estudio_secretos' ? 'estudio' : 'guia'], content_type: 'product' }, s);
+    medir('Purchase', { value: d.importe, currency: d.moneda || 'EUR', content_name: d.producto === 'equipo_ia' ? 'Equipo IA' : d.producto === 'despacho_ia' ? 'Despacho IA' : d.producto === 'estudio_secretos' ? 'Estudio de Vídeos con IA' : 'El Secreto de la IA', content_ids: [d.producto === 'equipo_ia' ? 'equipo' : d.producto === 'despacho_ia' ? 'despacho' : d.producto === 'estudio_secretos' ? 'estudio' : 'guia'], content_type: 'product' }, s);
   }).catch(function () {});
   if (!s) { b.style.display = 'none'; document.getElementById('nota').textContent = 'No encontramos tu compra en este enlace. Abre el correo que te hemos enviado o escríbenos a hola@secretosia.com.'; }
 </script>

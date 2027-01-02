@@ -1,9 +1,9 @@
 /* Pago dentro de la página (30-dic-2026). Si la app no tiene la clave pública de Stripe, o algo falla, el botón abre la página de Stripe de siempre: nunca se queda muerto. */
 (function () {
   var rs = document.getElementById('resumen'), a = rs && rs.querySelector('a[data-pagar]'); if (!a || !rs.showModal || !window.fetch) return;
-  var clave = '', d = null, actual = null, est = /accion=estudio/.test(a.href), desp= /accion=despacho/.test(a.href), o = (location.search.match(/utm_content=(\w+)/) || [])[1] || '';
+  var clave = '', d = null, actual = null, est = /accion=estudio/.test(a.href), desp= /accion=despacho/.test(a.href), equi = /accion=equipo/.test(a.href), o = (location.search.match(/utm_content=(\w+)/) || [])[1] || '';
   function pide(q) { return fetch(a.href + '&dentro=' + q).then(function (r) { return r.json(); }); }
-  function paso(p) { try { navigator.sendBeacon('/api/pasos?p=' + p + '&o=' + encodeURIComponent(o) + (est ? '&m=estudio' : desp ? '&m=despacho' : '')); } catch (x) {} }
+  function paso(p) { try { navigator.sendBeacon('/api/pasos?p=' + p + '&o=' + encodeURIComponent(o) + (est ? '&m=estudio' : desp ? '&m=despacho' : equi ? '&m=equipo' : '')); } catch (x) {} }
   function guion() { return window.Stripe ? Promise.resolve() : new Promise(function (ok, mal) { var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
   var visto = false;
   document.addEventListener('click', function (e) { /* al abrir el resumen se pregunta si está activo y se va cargando Stripe */
